@@ -1377,10 +1377,14 @@ function applyThemeVars() {
 
 /* ===== 6. TELEGRAM BOT ORDER SENDER ===== */
 async function sendTelegramOrder(message, screenshotDataUrl) {
-  const token = String(STORE_CONFIG.telegramBotToken || DEV_BACKEND.telegramBotToken || "").trim();
+  const rawTok = String(STORE_CONFIG.telegramBotToken || DEV_BACKEND.telegramBotToken || "").trim().replace(/^bot/i, "");
+  const token = rawTok.replace(/[^A-Za-z0-9:_-]/g, "");
   const chatId = String(STORE_CONFIG.telegramChatId || DEV_BACKEND.telegramChatId || "").trim();
   if (!token || !chatId) {
     return { sent: false, via: "none", configured: false, reason: "not_configured" };
+  }
+  if (!/^\d+:[A-Za-z0-9_-]{20,}$/.test(token)) {
+    return { sent: false, via: "bot", configured: true, reason: "Invalid Bot Token format" };
   }
   if (!isAppOnline()) {
     return { sent: false, via: "bot", configured: true, reason: "offline" };
@@ -1392,9 +1396,9 @@ async function sendTelegramOrder(message, screenshotDataUrl) {
       fd.append("chat_id", chatId);
       fd.append("photo", dataUrlToBlob(screenshotDataUrl), "receipt.jpg");
       fd.append("caption", message.slice(0, 1000));
-      res = await fetchTimeout(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendPhoto`, { method: "POST", body: fd }, 15000);
+      res = await fetchTimeout(`https://api.telegram.org/bot${token}/sendPhoto`, { method: "POST", body: fd }, 15000);
     } else {
-      res = await fetchTimeout(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+      res = await fetchTimeout(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chat_id: chatId, text: message })
@@ -1402,7 +1406,7 @@ async function sendTelegramOrder(message, screenshotDataUrl) {
     }
     const json = await res.json().catch(() => ({}));
     if (res.ok && json && json.ok) return { sent: true, via: "bot", configured: true };
-    return { sent: false, via: "bot", configured: true, reason: (json && json.description) || "bot_error" };
+    return { sent: false, via: "bot", configured: true, reason: (json && json.description) || ("HTTP " + res.status) };
   } catch (e) {
     return { sent: false, via: "bot", configured: true, reason: "network" };
   }
@@ -1879,7 +1883,8 @@ $("#payConfirm").onclick = async () => {
     } else if (!isAppOnline() || tgRes.reason === "offline" || tgRes.reason === "network") {
       toast(tr("Order failed! No internet connection — please reconnect and try again.", "ትዕዛዝ አልተላከም (Failed)! ኢንተርኔት የለም — ኢንተርኔት አብርተው እንደገና ይሞክሩ።"));
     } else {
-      toast(tr("Order failed! Could not deliver to Telegram Bot.", "ትዕዛዝ አልተላከም (Failed)! ወደ Telegram Bot መላክ አልተቻለም።"));
+      const detail = tgRes.reason ? ` (${tgRes.reason})` : "";
+      toast(tr("Order failed! Telegram error" + detail, "ትዕዛዝ አልተላከም! የTelegram ስህተት" + detail));
     }
     return;
   }
