@@ -90,10 +90,20 @@ body.owner-on .owner-bar{display:flex}
 .adm-tools{position:absolute;top:calc(10*var(--u));right:calc(10*var(--u));z-index:12;display:flex;gap:calc(6*var(--u))}
 .adm-chip{padding:calc(6*var(--u)) calc(11*var(--u));border-radius:calc(10*var(--u));background:rgba(10,12,16,.84);color:#fff;font-size:calc(16*var(--u));font-weight:700}
 .adm-chip.del{background:rgba(180,83,9,.92)}
-.card-adm{display:flex;gap:calc(5*var(--u));margin-top:calc(8*var(--u));padding-top:calc(6*var(--u))}
-.card-adm button{flex:1;padding:calc(7*var(--u)) calc(4*var(--u));border-radius:calc(10*var(--u));background:var(--surface);font-size:calc(15*var(--u));font-weight:700;color:var(--ink)}
+.adm-chip.hid.on{background:#d97706}
+.is-hidden .pic,.is-hidden .art,.is-hidden h4,.is-hidden .buy,.is-hidden .row,.cat-wrap.is-hidden .cat{opacity:.45}
+.hid-pill{position:absolute;top:calc(10*var(--u));left:calc(10*var(--u));z-index:11;padding:calc(4*var(--u)) calc(10*var(--u));border-radius:99px;background:rgba(15,23,42,.88);color:#fbbf24;font-size:calc(13.5*var(--u));font-weight:800;letter-spacing:.03em;pointer-events:none}
+.best-row .hid-pill{top:calc(5*var(--u));left:calc(5*var(--u));padding:calc(2*var(--u)) calc(6*var(--u));font-size:calc(10.5*var(--u))}
+.cat-hid-tag{display:inline-block;margin-top:calc(3*var(--u));padding:calc(2*var(--u)) calc(7*var(--u));border-radius:99px;background:#fef3c7;color:#92400e;font-size:calc(11.5*var(--u));font-weight:800}
+body.dark .cat-hid-tag{background:#3b2708;color:#fbbf24}
+.card-adm{display:flex;flex-wrap:wrap;gap:calc(4*var(--u));margin-top:calc(8*var(--u));padding-top:calc(6*var(--u))}
+.card-adm button{flex:1 1 auto;padding:calc(7*var(--u)) calc(4*var(--u));border-radius:calc(10*var(--u));background:var(--surface);font-size:calc(14.5*var(--u));font-weight:700;color:var(--ink)}
+.card-adm button.hid{color:#0f766e}
+.card-adm button.hid.on{background:#fef3c7;color:#92400e}
+body.dark .card-adm button.hid{color:#5eead4}
+body.dark .card-adm button.hid.on{background:#3b2708;color:#fbbf24}
 .card-adm button.del{color:#b45309}
-.best-row .card-adm button{font-size:calc(12.5*var(--u));padding:calc(4*var(--u)) calc(2*var(--u))}
+.best-row .card-adm button{font-size:calc(12*var(--u));padding:calc(4*var(--u)) calc(2*var(--u))}
 
 /* ===== HERO CAROUSEL ===== */
 .hero-slider{position:relative;border-radius:calc(30*var(--u));overflow:hidden;touch-action:pan-y;user-select:none;box-shadow:var(--shadow)}
@@ -102,8 +112,6 @@ body.owner-on .owner-bar{display:flex}
 .banner{position:relative;color:#0f172a;border-radius:calc(30*var(--u));overflow:hidden;background-size:cover;background-position:center}
 .hslide{flex:0 0 100%;width:100%;height:calc(392*var(--u));border-radius:0;padding:calc(40*var(--u)) calc(32*var(--u)) calc(32*var(--u));display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:calc(14*var(--u))}
 .hslide-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hslide-scrim{position:absolute;inset:0;background:linear-gradient(95deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.46) 58%,rgba(255,255,255,.08) 100%);z-index:1;pointer-events:none}
-.hslide.dark-txt .hslide-scrim{background:linear-gradient(95deg,rgba(10,12,16,.78) 0%,rgba(10,12,16,.46) 60%,rgba(10,12,16,.14) 100%)}
 .hslide .hcontent{position:relative;z-index:2;max-width:76%;display:flex;flex-direction:column;align-items:flex-start;gap:calc(14*var(--u))}
 .tag{display:inline-block;background:#fff;color:var(--deep);font-weight:700;font-size:calc(15.5*var(--u));padding:calc(7*var(--u)) calc(15*var(--u));border-radius:99px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
 .hslide h2{font-family:var(--font-head);font-weight:600;font-size:calc(39*var(--u));line-height:1.12;word-break:break-word}
@@ -132,8 +140,12 @@ body.dark .dots button{background:#334155}
 .cat img{width:100%;height:100%;object-fit:cover}
 .cat.on span{transform:scale(1.07);box-shadow:0 0 0 3px var(--primary),0 8px 18px rgba(29,78,216,.28)}
 .cat small{display:block;margin-top:calc(8*var(--u));font-size:calc(15.5*var(--u));font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 calc(2*var(--u))}
-.cat-mini{display:flex;justify-content:center;gap:calc(4*var(--u));margin-top:calc(5*var(--u))}
-.cat-mini button{padding:calc(3*var(--u)) calc(6*var(--u));border-radius:calc(7*var(--u));background:var(--surface);font-size:calc(13*var(--u));font-weight:700}
+.cat-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(3*var(--u));margin-top:calc(5*var(--u))}
+.cat-mini button{padding:calc(3*var(--u)) calc(5*var(--u));border-radius:calc(7*var(--u));background:var(--surface);font-size:calc(12.5*var(--u));font-weight:700}
+.cat-mini button.hid{width:100%;color:#0f766e;padding:calc(4*var(--u)) calc(4*var(--u))}
+.cat-mini button.hid.on{background:#fef3c7;color:#92400e}
+body.dark .cat-mini button.hid{color:#5eead4}
+body.dark .cat-mini button.hid.on{background:#3b2708;color:#fbbf24}
 .cat-mini button.del{color:#b45309}
 
 /* ===== PRODUCT CARDS (100% BORDERLESS) ===== */
@@ -1382,35 +1394,33 @@ function applyThemeVars() {
 async function sendTelegramOrder(message, screenshotDataUrl) {
   const token = String(DEV_BACKEND.telegramBotToken || "").trim();
   const chatId = String(DEV_BACKEND.telegramChatId || "").trim();
-  if (token && chatId) {
-    try {
-      let res;
-      if (screenshotDataUrl && screenshotDataUrl.startsWith("data:image/")) {
-        const fd = new FormData();
-        fd.append("chat_id", chatId);
-        fd.append("photo", dataUrlToBlob(screenshotDataUrl), "receipt.jpg");
-        fd.append("caption", message.slice(0, 1000));
-        res = await fetchTimeout(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendPhoto`, { method: "POST", body: fd }, 15000);
-      } else {
-        res = await fetchTimeout(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: chatId, text: message })
-        }, 12000);
-      }
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json && json.ok) return { sent: true, via: "bot", configured: true };
-      return { sent: false, via: "bot", configured: true };
-    } catch (e) {
-      return { sent: false, via: "bot", configured: true };
+  if (!token || !chatId) {
+    return { sent: false, via: "none", configured: false, reason: "not_configured" };
+  }
+  if (!isAppOnline()) {
+    return { sent: false, via: "bot", configured: true, reason: "offline" };
+  }
+  try {
+    let res;
+    if (screenshotDataUrl && screenshotDataUrl.startsWith("data:image/")) {
+      const fd = new FormData();
+      fd.append("chat_id", chatId);
+      fd.append("photo", dataUrlToBlob(screenshotDataUrl), "receipt.jpg");
+      fd.append("caption", message.slice(0, 1000));
+      res = await fetchTimeout(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendPhoto`, { method: "POST", body: fd }, 15000);
+    } else {
+      res = await fetchTimeout(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chatId, text: message })
+      }, 12000);
     }
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json && json.ok) return { sent: true, via: "bot", configured: true };
+    return { sent: false, via: "bot", configured: true, reason: (json && json.description) || "bot_error" };
+  } catch (e) {
+    return { sent: false, via: "bot", configured: true, reason: "network" };
   }
-  const user = String(STORE_CONFIG.telegramUsername || "").trim().replace(/^@/, "");
-  if (user) {
-    window.open(`https://t.me/${encodeURIComponent(user)}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    return { sent: true, via: "link" };
-  }
-  return { sent: false, via: "local" };
 }
 
 /* ===== 7. FAVORITES & CART ===== */
@@ -1431,10 +1441,17 @@ function toggleFav(id) {
   if (!$("#favv").hidden) renderFavsPage();
 }
 
-const cartLines = () => PRODUCTS.filter(p => Object.hasOwn(cart, p.id)).map(p => ({ id: p.id, name: tr(p.name, p.nameAm || p.name), price: p.price, img: p.img, qty: cart[p.id] }));
+/* Visibility Helpers (Hide out-of-stock products & categories from customers; Owner always sees them) */
+const isCatHidden = catId => { const c = CATEGORIES.find(x => x.id === catId); return Boolean(c && c.hidden); };
+const isProdHiddenForCustomer = p => Boolean(!p || p.hidden || isCatHidden(p.category));
+const visibleCategories = () => ownerUnlocked ? CATEGORIES : CATEGORIES.filter(c => !c.hidden);
+const visibleProducts = () => ownerUnlocked ? PRODUCTS : PRODUCTS.filter(p => !isProdHiddenForCustomer(p));
+
+const cartLines = () => visibleProducts().filter(p => Object.hasOwn(cart, p.id)).map(p => ({ id: p.id, name: tr(p.name, p.nameAm || p.name), price: p.price, img: p.img, qty: cart[p.id] }));
 const cartMoney = l => fmt(l.reduce((s, i) => s + i.price * i.qty, 0));
 function syncCartBadge() {
-  const n = Object.keys(cart).reduce((s, id) => s + (PRODUCTS.some(p => p.id === id) ? cart[id] : 0), 0);
+  const vis = visibleProducts();
+  const n = Object.keys(cart).reduce((s, id) => s + (vis.some(p => p.id === id) ? cart[id] : 0), 0);
   const b = $("#cartBtn");
   if (n) b.dataset.n = n; else delete b.dataset.n;
 }
@@ -1463,10 +1480,9 @@ function renderHeroBanners() {
     const tagTxt = esc(tr(b.tag.en, b.tag.am || b.tag.en));
     const ctaTxt = esc(tr(b.cta.en, b.cta.am || b.cta.en));
     const bgImg = b.bgImage ? `<img class="hslide-bg" src="${esc(b.bgImage)}" alt="">` : "";
-    const scrim = b.bgImage ? `<div class="hslide-scrim"></div>` : "";
     const adm = ownerUnlocked ? `<div class="adm-tools"><button type="button" class="adm-chip" data-hmove="${i}|-1">◀</button><button type="button" class="adm-chip" data-hmove="${i}|1">▶</button><button type="button" class="adm-chip" data-hedit="${i}">Edit</button><button type="button" class="adm-chip del" data-hdel="${i}">Del</button></div>` : "";
-    return `<section class="banner hslide ${b.darkOverlay ? "dark-txt" : ""}" style="background:${esc(b.gradient || "linear-gradient(135deg,#1e3a8a,#2563eb)")};color:${esc(b.textColor || "#0f172a")}">
-      ${bgImg}${scrim}${adm}
+    return `<section class="banner hslide" style="background:${esc(b.gradient || "linear-gradient(135deg,#1e3a8a,#2563eb)")};color:${esc(b.textColor || "#0f172a")}">
+      ${bgImg}${adm}
       <div class="hcontent">
         ${tagTxt ? `<span class="tag">${tagTxt}</span>` : ""}
         <h2 style="font-family:${esc(b.titleFont || "var(--font-head)")}">${tTxt}</h2>
@@ -1521,14 +1537,18 @@ function catArtHtml(c) {
 function prodCardHtml(p) {
   const pName = tr(p.name, p.nameAm || p.name);
   const idx = PRODUCTS.findIndex(x => x.id === p.id);
+  const isHid = Boolean(p.hidden);
+  const catHid = isCatHidden(p.category);
+  const hidBadge = (ownerUnlocked && (isHid || catHid)) ? `<span class="hid-pill">${tr("HIDDEN", "ተደብቋል")}</span>` : "";
   const adm = ownerUnlocked ? `<div class="card-adm">
     <button type="button" data-pmove="${idx}|-1" aria-label="Move Left">◀</button>
     <button type="button" data-pmove="${idx}|1" aria-label="Move Right">▶</button>
+    <button type="button" class="hid ${isHid ? "on" : ""}" data-phide="${esc(p.id)}">${isHid ? tr("Show", "አሳይ") : tr("Hide", "ደብቅ")}</button>
     <button type="button" data-pedit="${esc(p.id)}">Edit</button>
     <button type="button" class="del" data-pdel="${esc(p.id)}">Del</button>
   </div>` : "";
-  return `<article class="card" data-prod="${esc(p.id)}">
-    <div class="pic">${pic(p.img, pName)}<button type="button" class="fav-ic ${isFav(p.id) ? "on" : ""}" data-fav="${esc(p.id)}" aria-label="Favorite">${heartSvg}</button></div>
+  return `<article class="card ${ownerUnlocked && (isHid || catHid) ? "is-hidden" : ""}" data-prod="${esc(p.id)}">
+    <div class="pic">${hidBadge}${pic(p.img, pName)}<button type="button" class="fav-ic ${isFav(p.id) ? "on" : ""}" data-fav="${esc(p.id)}" aria-label="Favorite">${heartSvg}</button></div>
     <h4>${esc(pName)}</h4>
     <div class="buy"><strong>${fmt(p.price)}</strong><button type="button" class="add" data-add="${esc(p.id)}" aria-label="Add to cart">+</button></div>
     ${adm}
@@ -1537,28 +1557,35 @@ function prodCardHtml(p) {
 
 function renderHomeCats() {
   $("#catAdmRow").hidden = !ownerUnlocked;
-  $("#cats").innerHTML = CATEGORIES.map((c, idx) => {
+  const list = visibleCategories();
+  $("#cats").innerHTML = list.map(c => {
+    const idx = CATEGORIES.indexOf(c);
+    const isHid = Boolean(c.hidden);
+    const hidTag = (ownerUnlocked && isHid) ? `<span class="cat-hid-tag">${tr("Hidden", "ተደብቋል")}</span>` : "";
     const mini = ownerUnlocked ? `<div class="cat-mini">
       <button type="button" data-cmove="${idx}|-1">◀</button>
       <button type="button" data-cmove="${idx}|1">▶</button>
       <button type="button" data-cedit="${idx}">✎</button>
       <button type="button" class="del" data-cdel="${idx}">×</button>
+      <button type="button" class="hid ${isHid ? "on" : ""}" data-chide="${idx}">${isHid ? tr("Show", "አሳይ") : tr("Hide", "ደብቅ")}</button>
     </div>` : "";
-    return `<div class="cat-wrap"><button type="button" class="cat ${c.id === cat ? "on" : ""}" data-c="${esc(c.id)}"><span style="background:${esc(c.gradient || "linear-gradient(135deg,#2563eb,#1e3a8a)")}">${catArtHtml(c)}</span><small>${esc(tr(c.en, c.am || c.en))}</small></button>${mini}</div>`;
+    return `<div class="cat-wrap ${ownerUnlocked && isHid ? "is-hidden" : ""}"><button type="button" class="cat ${c.id === cat ? "on" : ""}" data-c="${esc(c.id)}"><span style="background:${esc(c.gradient || "linear-gradient(135deg,#2563eb,#1e3a8a)")}">${catArtHtml(c)}</span><small>${esc(tr(c.en, c.am || c.en))}</small></button>${hidTag}${mini}</div>`;
   }).join("");
 }
 
 function renderBestSellers() {
   $("#bestTitle").textContent = tr("Best Sellers", "ተወዳጅ ምርቶች");
   $("#viewAllBtn").textContent = tr("View All →", "ሁሉንም →");
-  const bestList = PRODUCTS.filter(p => p.best).slice(0, 4);
-  $("#best").innerHTML = (bestList.length ? bestList : PRODUCTS.slice(0, 4)).map(prodCardHtml).join("");
+  const pool = visibleProducts();
+  const bestList = pool.filter(p => p.best).slice(0, 4);
+  $("#best").innerHTML = (bestList.length ? bestList : pool.slice(0, 4)).map(prodCardHtml).join("") || `<p class="empty">${tr("No products available.", "ምንም ምርት የለም።")}</p>`;
 }
 
 function renderAllProducts() {
   $("#btnAddProdHome").hidden = !ownerUnlocked;
+  if (!ownerUnlocked && cat && isCatHidden(cat)) cat = "";
   const q = $("#q").value.trim().toLowerCase();
-  let l = PRODUCTS.filter(p => (!cat || p.category === cat) && ((p.name + " " + (p.nameAm || "") + " " + (p.desc || "")).toLowerCase().includes(q)));
+  let l = visibleProducts().filter(p => (!cat || p.category === cat) && ((p.name + " " + (p.nameAm || "") + " " + (p.desc || "")).toLowerCase().includes(q)));
   if (priceOrder) l = [...l].sort((a, b) => (a.price - b.price) * priceOrder);
   $("#all").innerHTML = l.map(prodCardHtml).join("") || `<p class="empty">${tr("No products found.", "ምንም ምርት አልተገኘም።")}</p>`;
   const curCat = CATEGORIES.find(c => c.id === cat);
@@ -1580,27 +1607,29 @@ function renderCatsPage() {
   $("#ct").textContent = tr("Categories", "ምድቦች");
   $("#cs").textContent = tr("Explore our unisex cosmetics categories", "ሁሉንም የኮስሞቲክስ ምድቦች ይመልከቱ");
   $("#cq").placeholder = tr("Search categories...", "ምድብ ይፈልጉ...");
-  const filtered = CATEGORIES.filter(c => (c.en + " " + (c.am || "")).toLowerCase().includes(q));
+  const filtered = visibleCategories().filter(c => (c.en + " " + (c.am || "")).toLowerCase().includes(q));
   $("#cgrid").innerHTML = filtered.map(c => {
     const idx = CATEGORIES.indexOf(c);
-    const adm = ownerUnlocked ? `<div class="adm-tools"><button type="button" class="adm-chip" data-cedit="${idx}">Edit</button><button type="button" class="adm-chip del" data-cdel="${idx}">Del</button></div>` : "";
-    return `<div class="ccard" data-opencat="${esc(c.id)}">${adm}<div class="art" style="background:${esc(c.gradient || "linear-gradient(135deg,#2563eb,#1e3a8a)")}">${catArtHtml(c)}</div><div class="row"><b>${esc(tr(c.en, c.am || c.en))}</b><i><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></i></div></div>`;
+    const isHid = Boolean(c.hidden);
+    const hidBadge = (ownerUnlocked && isHid) ? `<span class="hid-pill">${tr("HIDDEN", "ተደብቋል")}</span>` : "";
+    const adm = ownerUnlocked ? `<div class="adm-tools"><button type="button" class="adm-chip hid ${isHid ? "on" : ""}" data-chide="${idx}">${isHid ? tr("Show", "አሳይ") : tr("Hide", "ደብቅ")}</button><button type="button" class="adm-chip" data-cedit="${idx}">Edit</button><button type="button" class="adm-chip del" data-cdel="${idx}">Del</button></div>` : "";
+    return `<div class="ccard ${ownerUnlocked && isHid ? "is-hidden" : ""}" data-opencat="${esc(c.id)}">${hidBadge}${adm}<div class="art" style="background:${esc(c.gradient || "linear-gradient(135deg,#2563eb,#1e3a8a)")}">${catArtHtml(c)}</div><div class="row"><b>${esc(tr(c.en, c.am || c.en))}</b><i><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></i></div></div>`;
   }).join("") || `<p class="empty">${tr("No categories found.", "ምንም ምድብ አልተገኘም።")}</p>`;
 }
 
 function renderCatDetail() {
   const id = location.hash.slice(1).split("/")[1];
   const c = CATEGORIES.find(x => x.id === id);
-  if (!c) return;
+  if (!c || (!ownerUnlocked && c.hidden)) { go("category"); return; }
   $("#btnAddProdCat").hidden = !ownerUnlocked;
   $("#btnAddProdCat").dataset.catid = c.id;
   $("#dt").textContent = tr(c.en, c.am || c.en);
-  $("#dg").innerHTML = PRODUCTS.filter(p => p.category === c.id).map(prodCardHtml).join("") || `<p class="empty">${tr("No products in this category yet.", "በዚህ ምድብ ውስጥ ምንም ምርት የለም።")}</p>`;
+  $("#dg").innerHTML = visibleProducts().filter(p => p.category === c.id).map(prodCardHtml).join("") || `<p class="empty">${tr("No products in this category yet.", "በዚህ ምድብ ውስጥ ምንም ምርት የለም።")}</p>`;
 }
 
 function renderFavsPage() {
   $("#favTitle").textContent = tr("Favorites", "ተወዳጆች");
-  const list = PRODUCTS.filter(p => isFav(p.id));
+  const list = visibleProducts().filter(p => isFav(p.id));
   $("#fg").innerHTML = list.map(prodCardHtml).join("") || `<p class="empty">${tr("No favorite products yet. Tap the heart on any product to save it.", "እስካሁን ተወዳጅ ምርት የለም። ለማስቀመጥ የልብ ምልክቱን ይጫኑ።")}</p>`;
 }
 
@@ -1608,7 +1637,7 @@ function renderFavsPage() {
 let pdItem = null, pdCount = 1;
 function syncPdFav() { const b = $("#pdModal .fav-ic"); if (b && pdItem) b.classList.toggle("on", isFav(pdItem.id)); }
 function openProduct(id) {
-  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  const p = PRODUCTS.find(x => x.id === id); if (!p || (!ownerUnlocked && isProdHiddenForCustomer(p))) return;
   pdItem = p; pdCount = 1;
   const c = CATEGORIES.find(x => x.id === p.category);
   const pName = tr(p.name, p.nameAm || p.name);
@@ -1712,8 +1741,9 @@ function getPayItems() {
   if (payDirect && payDirect.length) return payDirect;
   const l = cartLines();
   if (l.length) return l;
-  if (!PRODUCTS.length) return [];
-  const p = PRODUCTS[0];
+  const vis = visibleProducts();
+  if (!vis.length) return [];
+  const p = vis[0];
   payDirect = [{ id: p.id, name: tr(p.name, p.nameAm || p.name), price: p.price, img: p.img, qty: 1 }];
   return payDirect;
 }
@@ -1832,33 +1862,34 @@ $("#payConfirm").onclick = async () => {
     delivery: { city, name, phone, address: addr, deposit: dep, remaining: rem, shot: shotToSend }
   };
 
-  const [tgRes, cloudRes] = await Promise.all([
-    sendTelegramOrder(tgMsg, shotToSend),
-    pushOrderToCloud(newOrd)
-  ]);
-
-  /* If internet dropped mid-request while backend is configured, do not pretend it succeeded */
-  const hasBackend = Boolean(tgRes.configured || cloudRes.configured);
-  if (!isAppOnline() || (hasBackend && !tgRes.sent && !cloudRes.ok)) {
+  /* Strict Delivery Guard: Must be online AND connected to Telegram Bot — otherwise FAIL completely! */
+  const tgRes = await sendTelegramOrder(tgMsg, shotToSend);
+  if (!isAppOnline() || !tgRes.sent) {
     syncOnlineUI();
     btn.disabled = false;
     btn.textContent = tr("Confirm Order", "ትዕዛዝ አረጋግጥ");
-    toast(tr("No internet connection — order not sent. Reconnect and try again.", "የኢንተርኔት ችግር — ትዕዛዝዎ አልተላከም። ኢንተርኔት አብርተው እንደገና ይሞክሩ።"));
+    if (!tgRes.configured) {
+      toast(tr("Order failed! Telegram Bot is not connected.", "ትዕዛዝ አልተላከም (Failed)! ከTelegram Bot ጋር አልተገናኘም።"));
+    } else if (!isAppOnline() || tgRes.reason === "offline" || tgRes.reason === "network") {
+      toast(tr("Order failed! No internet connection — please reconnect and try again.", "ትዕዛዝ አልተላከም (Failed)! ኢንተርኔት የለም — ኢንተርኔት አብርተው እንደገና ይሞክሩ።"));
+    } else {
+      toast(tr("Order failed! Could not deliver to Telegram Bot.", "ትዕዛዝ አልተላከም (Failed)! ወደ Telegram Bot መላክ አልተቻለም።"));
+    }
     return;
   }
 
+  /* Only save locally & push to Firebase AFTER Telegram Bot confirms delivery */
+  await pushOrderToCloud(newOrd);
   ORDERS.unshift(newOrd);
   saveOrdersLocal();
 
   const wasCart = !payDirect;
   orderTab = "all"; payDirect = null;
-  if (wasCart) { cart = {}; writeLS(LS.cart, cart); }
+  if (wasCart) { cart = {}; writeLS(LS.cart, cart, true); }
   $("#payName").value = ""; $("#payPhone").value = ""; $("#payAddr").value = ""; $("#payFile").value = ""; payShot = ""; payShotName = "";
   btn.disabled = false;
   go("orders");
-  toast(tgRes.via === "bot"
-    ? tr("Order sent to Telegram Bot!", "ትዕዛዝዎ በቴሌግራም ቦት ተልኳል!")
-    : tr("Order confirmed! Track it in My Orders.", "ትዕዛዝዎ ተረጋግጧል! ትዕዛዞቼ ውስጥ ይከታተሉ።"));
+  toast(tr("Order sent to Telegram Bot! Track it in My Orders.", "ትዕዛዝዎ በቴሌግራም ቦት ተልኳል! ትዕዛዞቼ ውስጥ ይከታተሉ።"));
 };
 
 /* ===== 14. HIDDEN 3-TAP OWNER UNLOCK ON PROFILE BANNER ===== */
@@ -1989,7 +2020,6 @@ function openHeroBannerEditor(idx) {
         <div class="fg"><label>Gradient Color</label><select class="fs" id="hbGrad">${gradOpts.map(([l, v]) => `<option value="${esc(v)}" ${b.gradient === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
         <div class="fg"><label>Text Color</label><input class="fi" id="hbColor" type="color" style="height:calc(62*var(--u));padding:4px" value="${esc(b.textColor || "#ffffff")}"></div>
       </div>
-      <div class="fg"><label class="fcheck"><input type="checkbox" id="hbDarkOv" ${b.darkOverlay ? "checked" : ""}> Dark overlay on background photo (best for white text)</label></div>
       <div class="fg">
         <label>Background Image (optional)</label>
         <input class="fi" id="hbImgFile" type="file" accept="image/*">
@@ -2030,7 +2060,7 @@ function openHeroBannerEditor(idx) {
       descFont: $("#hbDFont").value,
       gradient: $("#hbGrad").value,
       textColor: $("#hbColor").value,
-      darkOverlay: $("#hbDarkOv").checked,
+      darkOverlay: false,
       bgImage: finalImg
     };
     if (isEdit) HERO_BANNERS[idx] = item; else HERO_BANNERS.push(item);
@@ -2043,7 +2073,7 @@ function openHeroBannerEditor(idx) {
 
 function openCategoryEditor(idx) {
   const isEdit = idx !== null && idx !== undefined && CATEGORIES[idx];
-  const c = isEdit ? CATEGORIES[idx] : { id: "", en: "", am: "", icon: "sparkle", gradient: "linear-gradient(135deg,#2563eb,#1e3a8a)", img: "" };
+  const c = isEdit ? CATEGORIES[idx] : { id: "", en: "", am: "", icon: "sparkle", gradient: "linear-gradient(135deg,#2563eb,#1e3a8a)", img: "", hidden: false };
   let imgData = c.img || "";
   const grads = [
     ["Sapphire Blue", "linear-gradient(135deg,#2563eb,#1e3a8a)"],
@@ -2067,6 +2097,7 @@ function openCategoryEditor(idx) {
         <input class="fi" id="cfImg" type="file" accept="image/*">
         <div class="thumb-prev" id="cfPrev">${imgData ? `<img src="${esc(imgData)}"><button type="button" class="adm-chip del" id="cfRm">Remove</button>` : ""}</div>
       </div>
+      <div class="fg"><label class="fcheck"><input type="checkbox" id="cfHid" ${c.hidden ? "checked" : ""}> Hide category from customers (Out of stock)</label></div>
       <div class="ferr" id="cfErr"></div>
       <button type="submit" class="fbtn" id="cfSave">Save Category</button>
     </form>
@@ -2090,7 +2121,7 @@ function openCategoryEditor(idx) {
     $("#cfSave").disabled = true; $("#cfSave").textContent = "Saving...";
     const finalImg = await uploadImageSmart(imgData);
     const slug = isEdit ? c.id : ((en || am).toLowerCase().replace(/[^a-z0-9]+/g, "-") || "cat") + "_" + String(Date.now()).slice(-4);
-    const obj = { id: slug, en: en || am, am: am || en, icon: $("#cfIcon").value, gradient: $("#cfGrad").value, img: finalImg };
+    const obj = { id: slug, en: en || am, am: am || en, icon: $("#cfIcon").value, gradient: $("#cfGrad").value, img: finalImg, hidden: $("#cfHid").checked };
     if (isEdit) CATEGORIES[idx] = obj; else CATEGORIES.push(obj);
     await saveCategories();
     renderAll();
@@ -2102,7 +2133,7 @@ function openCategoryEditor(idx) {
 function openProductEditor(prodId, defaultCat) {
   const idx = prodId ? PRODUCTS.findIndex(x => x.id === prodId) : -1;
   const isEdit = idx > -1;
-  const p = isEdit ? PRODUCTS[idx] : { id: "p_" + Date.now(), name: "", nameAm: "", price: "", desc: "", descAm: "", category: defaultCat || (CATEGORIES[0] ? CATEGORIES[0].id : ""), best: false, img: "" };
+  const p = isEdit ? PRODUCTS[idx] : { id: "p_" + Date.now(), name: "", nameAm: "", price: "", desc: "", descAm: "", category: defaultCat || (CATEGORIES[0] ? CATEGORIES[0].id : ""), best: false, hidden: false, img: "" };
   let imgData = p.img || "";
   openAdmModal(isEdit ? "✏️ Edit Product" : "+ Add Product", `
     <form id="pfForm" novalidate>
@@ -2113,6 +2144,7 @@ function openProductEditor(prodId, defaultCat) {
         <div class="fg"><label>Category</label><select class="fs" id="pfCat">${CATEGORIES.map(c => `<option value="${esc(c.id)}" ${p.category === c.id ? "selected" : ""}>${esc(c.en)}</option>`).join("")}</select></div>
       </div>
       <div class="fg"><label class="fcheck"><input type="checkbox" id="pfBest" ${p.best ? "checked" : ""}> Show in Best Sellers</label></div>
+      <div class="fg"><label class="fcheck"><input type="checkbox" id="pfHid" ${p.hidden ? "checked" : ""}> Hide product from customers (Out of stock)</label></div>
       <div class="fg"><label>Description EN (optional — leave empty to hide)</label><textarea class="ft" id="pfDesc">${esc(p.desc || "")}</textarea></div>
       <div class="fg"><label>Description AM (optional — leave empty to hide)</label><textarea class="ft" id="pfDescAm">${esc(p.descAm || "")}</textarea></div>
       <div class="fg">
@@ -2151,6 +2183,7 @@ function openProductEditor(prodId, defaultCat) {
       price: pr,
       category: $("#pfCat").value,
       best: $("#pfBest").checked,
+      hidden: $("#pfHid").checked,
       desc: $("#pfDesc").value.trim(),
       descAm: $("#pfDescAm").value.trim(),
       img: finalImg
@@ -2557,6 +2590,18 @@ document.addEventListener("click", async e => {
   }
   const ce = e.target.closest("[data-cedit]");
   if (ce) { e.stopPropagation(); openCategoryEditor(+ce.dataset.cedit); return; }
+  const ch = e.target.closest("[data-chide]");
+  if (ch) {
+    e.stopPropagation();
+    const idx = +ch.dataset.chide;
+    if (CATEGORIES[idx]) {
+      CATEGORIES[idx].hidden = !CATEGORIES[idx].hidden;
+      await saveCategories();
+      renderAll();
+      toast(CATEGORIES[idx].hidden ? tr("Category hidden from customers", "ምድቡ ከደንበኞች ተደብቋል") : tr("Category is visible again", "ምድቡ እንደገና እንዲታይ ተደርጓል"));
+    }
+    return;
+  }
   const cd = e.target.closest("[data-cdel]");
   if (cd) {
     e.stopPropagation();
@@ -2576,6 +2621,18 @@ document.addEventListener("click", async e => {
   }
   const pe = e.target.closest("[data-pedit]");
   if (pe) { e.stopPropagation(); openProductEditor(pe.dataset.pedit); return; }
+  const ph = e.target.closest("[data-phide]");
+  if (ph) {
+    e.stopPropagation();
+    const item = PRODUCTS.find(x => x.id === ph.dataset.phide);
+    if (item) {
+      item.hidden = !item.hidden;
+      await saveProducts();
+      renderAll();
+      toast(item.hidden ? tr("Product hidden (Out of stock)", "ምርቱ ተደብቋል (አልቋል)") : tr("Product is visible again", "ምርቱ እንደገና እንዲታይ ተደርጓል"));
+    }
+    return;
+  }
   const pd = e.target.closest("[data-pdel]");
   if (pd) {
     e.stopPropagation();
