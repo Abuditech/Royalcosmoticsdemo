@@ -6,7 +6,7 @@
 <title>Royal Cosmetics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --u:calc(min(100vw,460px)/722);
@@ -96,14 +96,17 @@ body.owner-on .owner-bar{display:flex}
 .best-row .hid-pill{top:calc(5*var(--u));left:calc(5*var(--u));padding:calc(2*var(--u)) calc(6*var(--u));font-size:calc(10.5*var(--u))}
 .cat-hid-tag{display:inline-block;margin-top:calc(3*var(--u));padding:calc(2*var(--u)) calc(7*var(--u));border-radius:99px;background:#fef3c7;color:#92400e;font-size:calc(11.5*var(--u));font-weight:800}
 body.dark .cat-hid-tag{background:#3b2708;color:#fbbf24}
-.card-adm{display:flex;flex-wrap:wrap;gap:calc(4*var(--u));margin-top:calc(8*var(--u));padding-top:calc(6*var(--u))}
-.card-adm button{flex:1 1 auto;padding:calc(7*var(--u)) calc(4*var(--u));border-radius:calc(10*var(--u));background:var(--surface);font-size:calc(14.5*var(--u));font-weight:700;color:var(--ink)}
+.card-adm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(5*var(--u));margin-top:calc(8*var(--u));padding-top:calc(6*var(--u))}
+.card-adm button{padding:calc(7*var(--u)) calc(3*var(--u));border-radius:calc(10*var(--u));background:var(--surface);font-size:calc(14*var(--u));font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-adm button.mv{font-size:calc(13*var(--u));padding:calc(5*var(--u)) 0}
 .card-adm button.hid{color:#0f766e}
 .card-adm button.hid.on{background:#fef3c7;color:#92400e}
 body.dark .card-adm button.hid{color:#5eead4}
 body.dark .card-adm button.hid.on{background:#3b2708;color:#fbbf24}
 .card-adm button.del{color:#b45309}
-.best-row .card-adm button{font-size:calc(12*var(--u));padding:calc(4*var(--u)) calc(2*var(--u))}
+.best-row .card-adm{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(3*var(--u))}
+.best-row .card-adm button{font-size:calc(11.5*var(--u));padding:calc(4*var(--u)) calc(2*var(--u))}
+.best-row .card-adm button.hid{grid-column:1/-1}
 
 /* ===== HERO CAROUSEL ===== */
 .hero-slider{position:relative;border-radius:calc(30*var(--u));overflow:hidden;touch-action:pan-y;user-select:none;box-shadow:var(--shadow)}
@@ -279,8 +282,6 @@ body.dark .btn-cart{color:#93c5fd}
 body.dark .fbtn.sec{color:#93c5fd}
 .fbtn.danger{background:#b45309;box-shadow:none}
 .ferr{color:#b45309;font-size:calc(18.5*var(--u));font-weight:700;min-height:calc(24*var(--u));margin:calc(6*var(--u)) 0}
-.palettes{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-bottom:calc(14*var(--u))}
-.pal-btn{padding:calc(9*var(--u)) calc(15*var(--u));border-radius:99px;color:#fff;font-size:calc(17*var(--u));font-weight:700}
 
 /* ===== CATEGORY PAGE (FIXED — ZERO HORIZONTAL OVERFLOW!) ===== */
 .intro{display:flex;flex-direction:column;align-items:stretch;gap:calc(16*var(--u));margin:calc(6*var(--u)) 0 calc(26*var(--u));width:100%}
@@ -828,23 +829,6 @@ const DEFAULT_PROFILE_ITEMS = [
     icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' }
 ];
 
-const PALETTE_PRESETS = [
-  { name: "Royal Blue", primary: "#1d4ed8", primary2: "#2563eb", deep: "#1e40af", soft: "#dbeafe", bg: "#ffffff", darkBg: "#000000" },
-  { name: "Emerald Green", primary: "#059669", primary2: "#10b981", deep: "#065f46", soft: "#d1fae5", bg: "#ffffff", darkBg: "#000000" },
-  { name: "Royal Amethyst", primary: "#7c3aed", primary2: "#8b5cf6", deep: "#5b21b6", soft: "#ede9fe", bg: "#ffffff", darkBg: "#000000" },
-  { name: "Ocean Teal", primary: "#0d9488", primary2: "#14b8a6", deep: "#115e59", soft: "#ccfbf1", bg: "#ffffff", darkBg: "#000000" },
-  { name: "Midnight Gold", primary: "#b45309", primary2: "#d97706", deep: "#78350f", soft: "#fef3c7", bg: "#ffffff", darkBg: "#000000" }
-];
-
-const FONT_OPTIONS = [
-  { label: "Inter (Modern Clean)", val: "Inter,system-ui,sans-serif" },
-  { label: "EB Garamond (Luxury Serif)", val: "'EB Garamond',Georgia,serif" },
-  { label: "Playfair Display (Editorial)", val: "'Playfair Display',Georgia,serif" },
-  { label: "Poppins (Geometric)", val: "Poppins,system-ui,sans-serif" },
-  { label: "Montserrat (Bold Chic)", val: "Montserrat,system-ui,sans-serif" },
-  { label: "Classic Georgia", val: "Georgia,serif" }
-];
-
 /* ===== 2. PERSISTENT STATE ENGINE (ZERO REVERT ON REFRESH) ===== */
 const LS = {
   config: "rc_v6_config",
@@ -1153,7 +1137,7 @@ async function uploadImageSmart(dataUrl) {
       const fd = new FormData();
       fd.append("file", dataUrlToBlob(dataUrl), "royal-cosmetics.jpg");
       fd.append("upload_preset", pr);
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cn)}/image/upload`, { method: "POST", body: fd });
+      const res = await fetchTimeout(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cn)}/image/upload`, { method: "POST", body: fd }, 15000);
       const json = await res.json().catch(() => ({}));
       if (res.ok && json.secure_url) return json.secure_url;
     } catch (e) {}
@@ -1173,11 +1157,11 @@ function fbBaseUrl() {
 async function fbSignIn(email, password) {
   const key = String(DEV_BACKEND.firebaseApiKey || "").trim();
   if (!key) throw new Error("Firebase Web API Key is not configured yet.");
-  const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(key)}`, {
+  const res = await fetchTimeout(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(key)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email: email.trim(), password, returnSecureToken: true })
-  });
+  }, 12000);
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.idToken) throw new Error((data.error && data.error.message) || "Firebase sign-in failed.");
   const s = {
@@ -1193,11 +1177,11 @@ async function fbGetToken(force) {
   const key = String(DEV_BACKEND.firebaseApiKey || "").trim();
   if (fbSess.refreshToken && key) {
     try {
-      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(key)}`, {
+      const res = await fetchTimeout(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(key)}`, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(fbSess.refreshToken)
-      });
+      }, 10000);
       const d = await res.json().catch(() => ({}));
       if (res.ok && d.id_token) {
         const next = { ...fbSess, idToken: d.id_token, refreshToken: d.refresh_token || fbSess.refreshToken, expiresAt: Date.now() + (Number(d.expires_in || 3600) - 60) * 1000 };
@@ -1426,7 +1410,7 @@ async function sendTelegramOrder(message, screenshotDataUrl) {
 /* ===== 7. FAVORITES & CART ===== */
 const isFav = id => favs.includes(id);
 function syncFavBadge() {
-  const n = favs.length, b = $("#favBtn");
+  const n = visibleProducts().filter(p => isFav(p.id)).length, b = $("#favBtn");
   if (n) b.dataset.n = n; else delete b.dataset.n;
   b.classList.toggle("has-fav", n > 0);
 }
@@ -1478,17 +1462,18 @@ function renderHeroBanners() {
     const tTxt = esc(tr(b.title.en, b.title.am || b.title.en)).replace(/\n/g, "<br>");
     const dTxt = esc(tr(b.desc.en, b.desc.am || b.desc.en)).replace(/\n/g, "<br>");
     const tagTxt = esc(tr(b.tag.en, b.tag.am || b.tag.en));
-    const ctaTxt = esc(tr(b.cta.en, b.cta.am || b.cta.en));
+    const hasText = Boolean(tagTxt || tTxt || dTxt);
+    const ctaTxt = (hasText || !b.bgImage) ? esc(tr((b.cta && b.cta.en) || "Shop Now", (b.cta && b.cta.am) || "ይግዙ")) : "";
     const bgImg = b.bgImage ? `<img class="hslide-bg" src="${esc(b.bgImage)}" alt="">` : "";
     const adm = ownerUnlocked ? `<div class="adm-tools"><button type="button" class="adm-chip" data-hmove="${i}|-1">◀</button><button type="button" class="adm-chip" data-hmove="${i}|1">▶</button><button type="button" class="adm-chip" data-hedit="${i}">Edit</button><button type="button" class="adm-chip del" data-hdel="${i}">Del</button></div>` : "";
     return `<section class="banner hslide" style="background:${esc(b.gradient || "linear-gradient(135deg,#1e3a8a,#2563eb)")};color:${esc(b.textColor || "#0f172a")}">
       ${bgImg}${adm}
-      <div class="hcontent">
+      ${hasText || ctaTxt ? `<div class="hcontent">
         ${tagTxt ? `<span class="tag">${tagTxt}</span>` : ""}
-        <h2 style="font-family:${esc(b.titleFont || "var(--font-head)")}">${tTxt}</h2>
-        ${dTxt ? `<p style="font-family:${esc(b.descFont || "var(--font-body)")}">${dTxt}</p>` : ""}
+        ${tTxt ? `<h2>${tTxt}</h2>` : ""}
+        ${dTxt ? `<p>${dTxt}</p>` : ""}
         ${ctaTxt ? `<button type="button" class="go" data-hact="${i}"><span>${ctaTxt}</span><i>→</i></button>` : ""}
-      </div>
+      </div>` : ""}
     </section>`;
   }).join("");
   dots.innerHTML = HERO_BANNERS.map((_, i) => `<button type="button" class="${i === slideIdx ? "on" : ""}" data-s="${i}" aria-label="Slide ${i + 1}"></button>`).join("");
@@ -1541,11 +1526,11 @@ function prodCardHtml(p) {
   const catHid = isCatHidden(p.category);
   const hidBadge = (ownerUnlocked && (isHid || catHid)) ? `<span class="hid-pill">${tr("HIDDEN", "ተደብቋል")}</span>` : "";
   const adm = ownerUnlocked ? `<div class="card-adm">
-    <button type="button" data-pmove="${idx}|-1" aria-label="Move Left">◀</button>
-    <button type="button" data-pmove="${idx}|1" aria-label="Move Right">▶</button>
-    <button type="button" class="hid ${isHid ? "on" : ""}" data-phide="${esc(p.id)}">${isHid ? tr("Show", "አሳይ") : tr("Hide", "ደብቅ")}</button>
     <button type="button" data-pedit="${esc(p.id)}">Edit</button>
+    <button type="button" class="hid ${isHid ? "on" : ""}" data-phide="${esc(p.id)}">${isHid ? tr("Unhide", "አሳይ") : tr("Hide", "ደብቅ")}</button>
     <button type="button" class="del" data-pdel="${esc(p.id)}">Del</button>
+    <button type="button" class="mv" data-pmove="${idx}|-1" aria-label="Move Left">◀</button>
+    <button type="button" class="mv" data-pmove="${idx}|1" aria-label="Move Right">▶</button>
   </div>` : "";
   return `<article class="card ${ownerUnlocked && (isHid || catHid) ? "is-hidden" : ""}" data-prod="${esc(p.id)}">
     <div class="pic">${hidBadge}${pic(p.img, pName)}<button type="button" class="fav-ic ${isFav(p.id) ? "on" : ""}" data-fav="${esc(p.id)}" aria-label="Favorite">${heartSvg}</button></div>
@@ -1567,7 +1552,7 @@ function renderHomeCats() {
       <button type="button" data-cmove="${idx}|1">▶</button>
       <button type="button" data-cedit="${idx}">✎</button>
       <button type="button" class="del" data-cdel="${idx}">×</button>
-      <button type="button" class="hid ${isHid ? "on" : ""}" data-chide="${idx}">${isHid ? tr("Show", "አሳይ") : tr("Hide", "ደብቅ")}</button>
+      <button type="button" class="hid ${isHid ? "on" : ""}" data-chide="${idx}">${isHid ? tr("Unhide", "አሳይ") : tr("Hide", "ደብቅ")}</button>
     </div>` : "";
     return `<div class="cat-wrap ${ownerUnlocked && isHid ? "is-hidden" : ""}"><button type="button" class="cat ${c.id === cat ? "on" : ""}" data-c="${esc(c.id)}"><span style="background:${esc(c.gradient || "linear-gradient(135deg,#2563eb,#1e3a8a)")}">${catArtHtml(c)}</span><small>${esc(tr(c.en, c.am || c.en))}</small></button>${hidTag}${mini}</div>`;
   }).join("");
@@ -1612,7 +1597,7 @@ function renderCatsPage() {
     const idx = CATEGORIES.indexOf(c);
     const isHid = Boolean(c.hidden);
     const hidBadge = (ownerUnlocked && isHid) ? `<span class="hid-pill">${tr("HIDDEN", "ተደብቋል")}</span>` : "";
-    const adm = ownerUnlocked ? `<div class="adm-tools"><button type="button" class="adm-chip hid ${isHid ? "on" : ""}" data-chide="${idx}">${isHid ? tr("Show", "አሳይ") : tr("Hide", "ደብቅ")}</button><button type="button" class="adm-chip" data-cedit="${idx}">Edit</button><button type="button" class="adm-chip del" data-cdel="${idx}">Del</button></div>` : "";
+    const adm = ownerUnlocked ? `<div class="adm-tools"><button type="button" class="adm-chip hid ${isHid ? "on" : ""}" data-chide="${idx}">${isHid ? tr("Unhide", "አሳይ") : tr("Hide", "ደብቅ")}</button><button type="button" class="adm-chip" data-cedit="${idx}">Edit</button><button type="button" class="adm-chip del" data-cdel="${idx}">Del</button></div>` : "";
     return `<div class="ccard ${ownerUnlocked && isHid ? "is-hidden" : ""}" data-opencat="${esc(c.id)}">${hidBadge}${adm}<div class="art" style="background:${esc(c.gradient || "linear-gradient(135deg,#2563eb,#1e3a8a)")}">${catArtHtml(c)}</div><div class="row"><b>${esc(tr(c.en, c.am || c.en))}</b><i><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></i></div></div>`;
   }).join("") || `<p class="empty">${tr("No categories found.", "ምንም ምድብ አልተገኘም።")}</p>`;
 }
@@ -1976,50 +1961,25 @@ function openHeroBannerEditor(idx) {
   const isEdit = idx !== null && idx !== undefined && HERO_BANNERS[idx];
   const b = isEdit ? HERO_BANNERS[idx] : {
     id: "hb_" + Date.now(),
-    tag: { en: "FEATURED", am: "ልዩ" },
-    title: { en: "New Collection", am: "አዲስ ስብስብ" },
-    desc: { en: "For men and women.", am: "ለወንዶችና ለሴቶች።" },
+    tag: { en: "", am: "" },
+    title: { en: "", am: "" },
+    desc: { en: "", am: "" },
     cta: { en: "Shop Now", am: "ይግዙ" },
     action: "all", targetCat: "", bgImage: "",
     gradient: "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#3b82f6 100%)",
-    textColor: "#ffffff", darkOverlay: true,
-    titleFont: "'EB Garamond',Georgia,serif", descFont: "Inter,system-ui,sans-serif"
+    textColor: "#ffffff"
   };
   let imgData = b.bgImage || "";
-  const gradOpts = [
-    ["Royal Sapphire", "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#3b82f6 100%)"],
-    ["Midnight Navy", "linear-gradient(135deg,#0f172a 0%,#1e40af 58%,#2563eb 100%)"],
-    ["Soft Ice Blue", "linear-gradient(128deg,#e0efff 0%,#c4ddff 48%,#9bc4fd 100%)"],
-    ["Emerald Green", "linear-gradient(135deg,#064e3b 0%,#059669 55%,#10b981 100%)"],
-    ["Royal Amethyst", "linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#8b5cf6 100%)"],
-    ["Deep Slate", "linear-gradient(135deg,#0f172a 0%,#334155 60%,#475569 100%)"]
-  ];
   openAdmModal(isEdit ? "✏️ Edit Hero Banner" : "+ Add Hero Banner", `
     <form id="hbForm" novalidate>
       <div class="fg2">
-        <div class="fg"><label>Badge / Tag (EN)</label><input class="fi" id="hbTagEn" value="${esc(b.tag.en)}"></div>
-        <div class="fg"><label>Badge / Tag (AM)</label><input class="fi" id="hbTagAm" value="${esc(b.tag.am)}"></div>
+        <div class="fg"><label>Badge / Tag (EN)</label><input class="fi" id="hbTagEn" value="${esc(b.tag.en)}" placeholder="Optional"></div>
+        <div class="fg"><label>Badge / Tag (AM)</label><input class="fi" id="hbTagAm" value="${esc(b.tag.am)}" placeholder="አማራጭ"></div>
       </div>
-      <div class="fg"><label>Title (EN) — use Enter for new line</label><textarea class="ft" id="hbTitEn" style="min-height:calc(84*var(--u))">${esc(b.title.en)}</textarea></div>
-      <div class="fg"><label>Title (AM)</label><textarea class="ft" id="hbTitAm" style="min-height:calc(84*var(--u))">${esc(b.title.am)}</textarea></div>
-      <div class="fg"><label>Description (EN)</label><textarea class="ft" id="hbDescEn" style="min-height:calc(84*var(--u))">${esc(b.desc.en)}</textarea></div>
-      <div class="fg"><label>Description (AM)</label><textarea class="ft" id="hbDescAm" style="min-height:calc(84*var(--u))">${esc(b.desc.am)}</textarea></div>
-      <div class="fg2">
-        <div class="fg"><label>Button Text (EN)</label><input class="fi" id="hbCtaEn" value="${esc(b.cta.en)}"></div>
-        <div class="fg"><label>Button Text (AM)</label><input class="fi" id="hbCtaAm" value="${esc(b.cta.am)}"></div>
-      </div>
-      <div class="fg2">
-        <div class="fg"><label>Button Action</label><select class="fs" id="hbAct"><option value="all" ${b.action !== "category" ? "selected" : ""}>All Products</option><option value="category" ${b.action === "category" ? "selected" : ""}>Filter Category</option></select></div>
-        <div class="fg"><label>Target Category</label><select class="fs" id="hbCat"><option value="">— All —</option>${CATEGORIES.map(c => `<option value="${esc(c.id)}" ${b.targetCat === c.id ? "selected" : ""}>${esc(c.en)}</option>`).join("")}</select></div>
-      </div>
-      <div class="fg2">
-        <div class="fg"><label>Title Font</label><select class="fs" id="hbTFont">${FONT_OPTIONS.map(f => `<option value="${esc(f.val)}" ${b.titleFont === f.val ? "selected" : ""}>${f.label}</option>`).join("")}</select></div>
-        <div class="fg"><label>Body Font</label><select class="fs" id="hbDFont">${FONT_OPTIONS.map(f => `<option value="${esc(f.val)}" ${b.descFont === f.val ? "selected" : ""}>${f.label}</option>`).join("")}</select></div>
-      </div>
-      <div class="fg2">
-        <div class="fg"><label>Gradient Color</label><select class="fs" id="hbGrad">${gradOpts.map(([l, v]) => `<option value="${esc(v)}" ${b.gradient === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
-        <div class="fg"><label>Text Color</label><input class="fi" id="hbColor" type="color" style="height:calc(62*var(--u));padding:4px" value="${esc(b.textColor || "#ffffff")}"></div>
-      </div>
+      <div class="fg"><label>Title (EN) — use Enter for new line</label><textarea class="ft" id="hbTitEn" style="min-height:calc(84*var(--u))" placeholder="Optional">${esc(b.title.en)}</textarea></div>
+      <div class="fg"><label>Title (AM)</label><textarea class="ft" id="hbTitAm" style="min-height:calc(84*var(--u))" placeholder="አማራጭ">${esc(b.title.am)}</textarea></div>
+      <div class="fg"><label>Description (EN)</label><textarea class="ft" id="hbDescEn" style="min-height:calc(84*var(--u))" placeholder="Optional">${esc(b.desc.en)}</textarea></div>
+      <div class="fg"><label>Description (AM)</label><textarea class="ft" id="hbDescAm" style="min-height:calc(84*var(--u))" placeholder="አማራጭ">${esc(b.desc.am)}</textarea></div>
       <div class="fg">
         <label>Background Image (optional)</label>
         <input class="fi" id="hbImgFile" type="file" accept="image/*">
@@ -2044,23 +2004,14 @@ function openHeroBannerEditor(idx) {
     e.preventDefault();
     $("#hbSave").disabled = true; $("#hbSave").textContent = "Saving...";
     const finalImg = await uploadImageSmart(imgData);
-    const tEn = $("#hbTitEn").value.trim() || "Royal Cosmetics";
+    const tEn = $("#hbTitEn").value.trim();
     const dEn = $("#hbDescEn").value.trim();
     const tagEn = $("#hbTagEn").value.trim();
-    const ctaEn = $("#hbCtaEn").value.trim();
     const item = {
       ...b,
       tag: { en: tagEn, am: $("#hbTagAm").value.trim() || tagEn },
       title: { en: tEn, am: $("#hbTitAm").value.trim() || tEn },
       desc: { en: dEn, am: $("#hbDescAm").value.trim() || dEn },
-      cta: { en: ctaEn, am: $("#hbCtaAm").value.trim() || ctaEn },
-      action: $("#hbAct").value,
-      targetCat: $("#hbCat").value,
-      titleFont: $("#hbTFont").value,
-      descFont: $("#hbDFont").value,
-      gradient: $("#hbGrad").value,
-      textColor: $("#hbColor").value,
-      darkOverlay: false,
       bgImage: finalImg
     };
     if (isEdit) HERO_BANNERS[idx] = item; else HERO_BANNERS.push(item);
@@ -2225,7 +2176,7 @@ function openProfileItemEditor(idx) {
 
 /* ===== 16. SECURE EDIT ALL (NO FIREBASE/CLOUDINARY/BOT TOKENS + 3-FIELD PASSWORD CHANGE) ===== */
 function openEditAllModal() {
-  const c = STORE_CONFIG, th = c.theme || DEFAULT_CONFIG.theme;
+  const c = STORE_CONFIG;
   let profBg = c.profileBannerBg || "";
   openAdmModal(tr("🌐 Edit All — Store Settings", "🌐 ሁሉንም አስተካክል"), `
     <form id="eaForm" novalidate>
@@ -2246,17 +2197,6 @@ function openEditAllModal() {
         <div class="thumb-prev" id="eaProfPrev">${profBg ? `<img src="${esc(profBg)}"><button type="button" class="adm-chip del" id="eaProfRm">Remove</button>` : ""}</div>
       </div>
 
-      <div class="fsec">${tr("🎨 Color Combination & Fonts", "🎨 ቀለም እና ፎንት")}</div>
-      <div class="palettes">${PALETTE_PRESETS.map((p, i) => `<button type="button" class="pal-btn" data-pal="${i}" style="background:${p.primary}">${p.name}</button>`).join("")}</div>
-      <div class="fg2">
-        <div class="fg"><label>Primary Brand Color</label><input class="fi" id="eaPri" type="color" style="height:calc(60*var(--u));padding:4px" value="${esc(th.primary)}"></div>
-        <div class="fg"><label>Secondary Accent</label><input class="fi" id="eaPri2" type="color" style="height:calc(60*var(--u));padding:4px" value="${esc(th.primary2)}"></div>
-      </div>
-      <div class="fg2">
-        <div class="fg"><label>Global Body Font</label><select class="fs" id="eaFBody">${FONT_OPTIONS.map(f => `<option value="${esc(f.val)}" ${th.fontBody === f.val ? "selected" : ""}>${f.label}</option>`).join("")}</select></div>
-        <div class="fg"><label>Global Heading Font</label><select class="fs" id="eaFHead">${FONT_OPTIONS.map(f => `<option value="${esc(f.val)}" ${th.fontHead === f.val ? "selected" : ""}>${f.label}</option>`).join("")}</select></div>
-      </div>
-
       <div class="fsec">${tr("💳 Payment, Contact & Cities", "💳 ክፍያ፣ ስልክ እና ከተሞች")}</div>
       <div class="fg"><label>Account Holder Name</label><input class="fi" id="eaAcc" value="${esc(c.accountName)}"></div>
       <div class="fg2">
@@ -2264,7 +2204,6 @@ function openEditAllModal() {
         <div class="fg"><label>Deposit (%)</label><input class="fi" id="eaDep" type="number" min="0" max="100" value="${c.depositPercent ?? 30}"></div>
       </div>
       <div class="fg"><label>CBE Account Number</label><input class="fi" id="eaCbe" value="${esc(c.cbeAccount)}"></div>
-      <div class="fg"><label>Telegram Username (optional, without @)</label><input class="fi" id="eaTgUser" placeholder="royalcosmetics" value="${esc(c.telegramUsername || "")}"></div>
       <div class="fg"><label>Delivery Cities (comma-separated)</label><input class="fi" id="eaCities" value="${esc((c.cities || []).join(", "))}"></div>
 
       <div class="fsec">${tr("🔐 Change Owner Password", "🔐 የባለቤት ፓስወርድ ቀይር")}</div>
@@ -2280,12 +2219,6 @@ function openEditAllModal() {
   `);
   const bindRm = () => { const r = $("#eaProfRm"); if (r) r.onclick = () => { profBg = ""; $("#eaProfPrev").innerHTML = ""; }; };
   bindRm();
-  $$("[data-pal]").forEach(b => b.onclick = () => {
-    const p = PALETTE_PRESETS[+b.dataset.pal];
-    $("#eaPri").value = p.primary;
-    $("#eaPri2").value = p.primary2;
-    toast("Palette selected: " + p.name);
-  });
   $("#eaProfBg").onchange = async e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     $("#eaSave").disabled = true; $("#eaSave").textContent = "Processing photo...";
@@ -2317,8 +2250,6 @@ function openEditAllModal() {
     const nEn = $("#eaNameEn").value.trim() || "Royal Cosmetics";
     const tEn = $("#eaTagEn").value.trim();
     const aEn = $("#eaAbEn").value.trim();
-    const pri = $("#eaPri").value, pri2 = $("#eaPri2").value;
-    const matchPal = PALETTE_PRESETS.find(x => x.primary.toLowerCase() === pri.toLowerCase());
     const cities = $("#eaCities").value.split(",").map(x => x.trim()).filter(Boolean);
 
     STORE_CONFIG.storeName = { en: nEn, am: $("#eaNameAm").value.trim() || nEn };
@@ -2330,19 +2261,8 @@ function openEditAllModal() {
     STORE_CONFIG.phone = STORE_CONFIG.telebirrNumber;
     STORE_CONFIG.cbeAccount = $("#eaCbe").value.replace(/\s+/g, "");
     STORE_CONFIG.depositPercent = Math.max(0, Math.min(100, Number($("#eaDep").value || 30)));
-    STORE_CONFIG.telegramUsername = $("#eaTgUser").value.trim().replace(/^@/, "");
     STORE_CONFIG.cities = cities.length ? cities : DEFAULT_CONFIG.cities;
     if (newPin) STORE_CONFIG.adminPinHash = sha256(newPin);
-    STORE_CONFIG.theme = {
-      primary: pri,
-      primary2: pri2,
-      deep: matchPal ? matchPal.deep : pri,
-      soft: matchPal ? matchPal.soft : "#eaf1ff",
-      bg: "#ffffff",
-      darkBg: "#000000",
-      fontBody: $("#eaFBody").value,
-      fontHead: $("#eaFHead").value
-    };
 
     await saveConfig();
     renderAll();
@@ -2436,7 +2356,7 @@ function syncNavLabels() {
   $$("[data-nl]").forEach((el, i) => el.textContent = nl[i]);
 }
 function renderDrawer() {
-  const cur = curPageId(), ccnt = cartLines().reduce((s, i) => s + i.qty, 0), fcnt = favs.length;
+  const cur = curPageId(), ccnt = cartLines().reduce((s, i) => s + i.qty, 0), fcnt = visibleProducts().filter(p => isFav(p.id)).length;
   $("#drawerNav").innerHTML = DRAWER_PAGES.map(m => {
     const b = m.id === "cart" && ccnt ? `<span class="mbadge">${ccnt}</span>` : m.id === "favorites" && fcnt ? `<span class="mbadge">${fcnt}</span>` : "";
     return `<button type="button" data-go="${m.hash}" class="${cur === m.id ? "on" : ""}"><svg viewBox="0 0 24 24">${m.icon}</svg><span>${tr(m.en, m.am)}</span>${b}</button>`;
