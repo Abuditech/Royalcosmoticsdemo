@@ -252,9 +252,15 @@ body.dark .sheet-cat{color:#93c5fd}
 .sheet-top h3{font-size:calc(26.5*var(--u));letter-spacing:-.02em;line-height:1.18}
 .sheet-top strong{font-size:calc(25*var(--u));color:var(--primary);white-space:nowrap}
 .sheet-desc{font-size:calc(19*var(--u));line-height:1.48;color:var(--mute);margin-bottom:calc(18*var(--u));white-space:pre-line}
-.sheet-qrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(18*var(--u));padding:calc(12*var(--u)) calc(16*var(--u));border-radius:calc(18*var(--u));background:var(--surface)}
-.sheet-qrow span{font-size:calc(19.5*var(--u));font-weight:600;color:var(--mute)}
-.sheet-qrow b{font-size:calc(21*var(--u));color:var(--ink)}
+.btn-tiktok{display:flex;align-items:center;justify-content:center;gap:calc(10*var(--u));width:100%;height:calc(68*var(--u));margin-bottom:calc(14*var(--u));border-radius:99px;background:#0f1115;color:#ffffff;text-decoration:none;font-size:calc(20*var(--u));font-weight:700;box-shadow:0 6px 18px rgba(15,17,21,.18);transition:transform .12s ease}
+body.dark .btn-tiktok{background:#222631;color:#ffffff;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.btn-tiktok:active{transform:scale(.98)}
+.btn-tiktok svg{width:calc(24*var(--u));height:calc(24*var(--u));fill:currentColor;stroke:none}
+.fi-wrap{position:relative;display:flex;align-items:center}
+.fi-wrap .fi{padding-right:calc(88*var(--u))}
+.fi-eye{position:absolute;right:calc(12*var(--u));padding:calc(7*var(--u)) calc(14*var(--u));border-radius:99px;background:var(--card);color:var(--primary);font-size:calc(16*var(--u));font-weight:700}
+.pay-up small.req{display:block;font-size:calc(16.5*var(--u));color:#b45309;font-weight:700;margin-top:calc(2*var(--u))}
+body.dark .pay-up small.req{color:#fbbf24}
 .sheet-acts{display:flex;gap:calc(12*var(--u))}
 .sheet-acts button{flex:1;height:calc(74*var(--u));border-radius:99px;font-size:calc(21*var(--u));font-weight:700;display:flex;align-items:center;justify-content:center;gap:calc(8*var(--u))}
 .btn-cart{background:var(--soft);color:var(--deep)}
@@ -278,9 +284,6 @@ body.dark .btn-cart{color:#93c5fd}
 .thumb-prev{display:flex;align-items:center;gap:calc(12*var(--u));margin-top:calc(10*var(--u))}
 .thumb-prev img{width:calc(120*var(--u));height:calc(90*var(--u));object-fit:cover;border-radius:calc(14*var(--u))}
 .fbtn{width:100%;height:calc(78*var(--u));border-radius:99px;background:linear-gradient(135deg,var(--primary2),var(--primary));color:#fff;font-size:calc(24*var(--u));font-weight:700;box-shadow:0 8px 20px rgba(29,78,216,.28);margin-top:calc(10*var(--u))}
-.fbtn.sec{background:var(--soft);color:var(--deep);box-shadow:none}
-body.dark .fbtn.sec{color:#93c5fd}
-.fbtn.danger{background:#b45309;box-shadow:none}
 .ferr{color:#b45309;font-size:calc(18.5*var(--u));font-weight:700;min-height:calc(24*var(--u));margin:calc(6*var(--u)) 0}
 
 /* ===== CATEGORY PAGE (FIXED — ZERO HORIZONTAL OVERFLOW!) ===== */
@@ -641,10 +644,10 @@ body.dark .adm-st-btns button.del{background:#3b2708;color:#fbbf24}
     <span class="sheet-cat" id="pdCat"></span>
     <div class="sheet-top"><h3 id="pdName"></h3><strong id="pdPrice"></strong></div>
     <p class="sheet-desc" id="pdDesc"></p>
-    <div class="sheet-qrow">
-      <span id="pdQtyLbl">Quantity</span>
-      <div class="qty"><button type="button" id="pdMinus" aria-label="Decrease">−</button><b id="pdQty">1</b><button type="button" id="pdPlus" aria-label="Increase">+</button></div>
-    </div>
+    <a class="btn-tiktok" id="pdTiktok" href="#" target="_blank" rel="noopener noreferrer" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+      <span id="pdTiktokLbl">Watch on TikTok</span>
+    </a>
     <div class="sheet-acts">
       <button type="button" class="btn-cart" id="pdAddCart">Add to Cart</button>
       <button type="button" class="btn-order" id="pdOrderNow">Order Now</button>
@@ -719,7 +722,8 @@ const DEFAULT_CONFIG = {
   phone: "0911234567",
   depositPercent: 30,
   cities: ["Kombolcha", "Dessie", "Harbu", "Kemise", "Addis Ababa"],
-  telegramUsername: "",
+  telegramBotToken: "",
+  telegramChatId: "",
   adminPinHash: "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
   theme: {
     primary: "#1d4ed8",
@@ -744,10 +748,7 @@ const DEFAULT_HERO_BANNERS = [
     action: "all", targetCat: "",
     bgImage: DEFAULT_HERO_BG,
     gradient: "linear-gradient(128deg,#e0efff 0%,#c4ddff 48%,#9bc4fd 100%)",
-    textColor: "#0f172a",
-    darkOverlay: false,
-    titleFont: "'EB Garamond',Georgia,serif",
-    descFont: "Inter,system-ui,sans-serif"
+    textColor: "#0f172a"
   },
   {
     id: "hb2",
@@ -758,10 +759,7 @@ const DEFAULT_HERO_BANNERS = [
     action: "category", targetCat: "skincare",
     bgImage: "",
     gradient: "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 52%,#3b82f6 100%)",
-    textColor: "#ffffff",
-    darkOverlay: true,
-    titleFont: "'Playfair Display',Georgia,serif",
-    descFont: "Inter,system-ui,sans-serif"
+    textColor: "#ffffff"
   },
   {
     id: "hb3",
@@ -772,10 +770,7 @@ const DEFAULT_HERO_BANNERS = [
     action: "all", targetCat: "",
     bgImage: "",
     gradient: "linear-gradient(135deg,#0f172a 0%,#1e40af 58%,#2563eb 100%)",
-    textColor: "#ffffff",
-    darkOverlay: true,
-    titleFont: "Montserrat,Inter,sans-serif",
-    descFont: "Inter,system-ui,sans-serif"
+    textColor: "#ffffff"
   }
 ];
 
@@ -983,8 +978,18 @@ if (isDark) document.body.classList.add("dark");
 const tr = (en, am) => lang === "am" ? am : en;
 const fmt = n => Math.round(Number(n) || 0).toLocaleString("en-US") + " Br";
 const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const isImgSrc = s => /^(data:image|https?:\/\/)|\.(png|jpe?g|webp|svg)$/i.test(String(s || "").trim());
-const pic = (s, a, eager) => isImgSrc(s) ? `<img src="${esc(s)}" alt="${esc(a)}" decoding="async"${eager ? "" : ' loading="lazy"'}>` : (s || "✨");
+const isImgSrc = s => /^(data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+|https?:\/\/[^\s"'<>]+)$/i.test(String(s || "").trim());
+const safeImg = s => { const v = String(s || "").trim(); return isImgSrc(v) ? esc(v) : ""; };
+const safeUrl = u => {
+  const v = String(u || "").trim();
+  if (!v) return "";
+  try {
+    const parsed = new URL(/^https?:\/\//i.test(v) ? v : ("https://" + v));
+    return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+  } catch (e) { return ""; }
+};
+const safeTel = p => String(p || "").replace(/[^0-9+\-\s()]/g, "").trim();
+const pic = (s, a, eager) => isImgSrc(s) ? `<img src="${safeImg(s)}" alt="${esc(a)}" decoding="async"${eager ? "" : ' loading="lazy"'}>` : (esc(s) || "✨");
 const heartSvg = '<svg viewBox="0 0 24 24"><path d="M12 21S3 15 3 8.5C3 3 10 2 12 7c2-5 9-4 9 1.5C21 15 12 21 12 21z"/></svg>';
 
 function toast(m) {
@@ -1348,10 +1353,6 @@ async function syncFromCloud(forceFull) {
 /* ===== 5. APPLY THEME & FONTS DYNAMICALLY ===== */
 function applyThemeVars() {
   const th = STORE_CONFIG.theme || DEFAULT_CONFIG.theme;
-  if (/^#(dc2626|ef4444|991b1b|b91c1c)$/i.test(String(th.primary || ""))) {
-    th.primary = "#059669"; th.primary2 = "#10b981"; th.deep = "#065f46"; th.soft = "#d1fae5";
-    writeLS(LS.config, STORE_CONFIG);
-  }
   const r = document.documentElement.style;
   r.setProperty("--primary", th.primary || "#1d4ed8");
   r.setProperty("--primary2", th.primary2 || th.primary || "#2563eb");
@@ -1376,8 +1377,8 @@ function applyThemeVars() {
 
 /* ===== 6. TELEGRAM BOT ORDER SENDER ===== */
 async function sendTelegramOrder(message, screenshotDataUrl) {
-  const token = String(DEV_BACKEND.telegramBotToken || "").trim();
-  const chatId = String(DEV_BACKEND.telegramChatId || "").trim();
+  const token = String(STORE_CONFIG.telegramBotToken || DEV_BACKEND.telegramBotToken || "").trim();
+  const chatId = String(STORE_CONFIG.telegramChatId || DEV_BACKEND.telegramChatId || "").trim();
   if (!token || !chatId) {
     return { sent: false, via: "none", configured: false, reason: "not_configured" };
   }
@@ -1464,7 +1465,7 @@ function renderHeroBanners() {
     const tagTxt = esc(tr(b.tag.en, b.tag.am || b.tag.en));
     const hasText = Boolean(tagTxt || tTxt || dTxt);
     const ctaTxt = (hasText || !b.bgImage) ? esc(tr((b.cta && b.cta.en) || "Shop Now", (b.cta && b.cta.am) || "ይግዙ")) : "";
-    const bgImg = b.bgImage ? `<img class="hslide-bg" src="${esc(b.bgImage)}" alt="">` : "";
+    const bgImg = isImgSrc(b.bgImage) ? `<img class="hslide-bg" src="${safeImg(b.bgImage)}" alt="" decoding="async">` : "";
     const adm = ownerUnlocked ? `<div class="adm-tools"><button type="button" class="adm-chip" data-hmove="${i}|-1">◀</button><button type="button" class="adm-chip" data-hmove="${i}|1">▶</button><button type="button" class="adm-chip" data-hedit="${i}">Edit</button><button type="button" class="adm-chip del" data-hdel="${i}">Del</button></div>` : "";
     return `<section class="banner hslide" style="background:${esc(b.gradient || "linear-gradient(135deg,#1e3a8a,#2563eb)")};color:${esc(b.textColor || "#0f172a")}">
       ${bgImg}${adm}
@@ -1514,7 +1515,7 @@ $("#heroDots").onclick = e => { const b = e.target.closest("[data-s]"); if (b) {
 
 /* ===== 9. RENDER CATEGORIES & PRODUCTS ===== */
 function catArtHtml(c) {
-  if (c.img && isImgSrc(c.img)) return `<img src="${esc(c.img)}" alt="${esc(c.en)}">`;
+  if (c.img && isImgSrc(c.img)) return `<img src="${safeImg(c.img)}" alt="${esc(c.en)}" decoding="async" loading="lazy">`;
   const svgPath = CAT_ICONS[c.icon] || CAT_ICONS.sparkle;
   return `<svg viewBox="0 0 24 24">${svgPath}</svg>`;
 }
@@ -1618,16 +1619,16 @@ function renderFavsPage() {
   $("#fg").innerHTML = list.map(prodCardHtml).join("") || `<p class="empty">${tr("No favorite products yet. Tap the heart on any product to save it.", "እስካሁን ተወዳጅ ምርት የለም። ለማስቀመጥ የልብ ምልክቱን ይጫኑ።")}</p>`;
 }
 
-/* ===== 10. PRODUCT DETAIL SHEET (EMPTY DESC STAYS COMPLETELY HIDDEN!) ===== */
-let pdItem = null, pdCount = 1;
-function syncPdFav() { const b = $("#pdModal .fav-ic"); if (b && pdItem) b.classList.toggle("on", isFav(pdItem.id)); }
+/* ===== 10. PRODUCT DETAIL SHEET (WATCH ON TIKTOK + CLEAN ZERO-REDUNDANCY) ===== */
+let pdItem = null;
 function openProduct(id) {
   const p = PRODUCTS.find(x => x.id === id); if (!p || (!ownerUnlocked && isProdHiddenForCustomer(p))) return;
-  pdItem = p; pdCount = 1;
+  pdItem = p;
   const c = CATEGORIES.find(x => x.id === p.category);
   const pName = tr(p.name, p.nameAm || p.name);
   const rawDesc = lang === "am" ? (p.descAm || p.desc || "") : (p.desc || p.descAm || "");
   const cleanDesc = String(rawDesc).trim();
+  const tkUrl = safeUrl(p.tiktokUrl);
 
   $("#pdPic").innerHTML = `${pic(p.img, pName, true)}<button type="button" class="sheet-x" id="pdClose" aria-label="Close">×</button><button type="button" class="fav-ic ${isFav(p.id) ? "on" : ""}" data-fav="${esc(p.id)}" aria-label="Favorite">${heartSvg}</button>`;
   $("#pdCat").textContent = c ? tr(c.en, c.am || c.en) : (p.category || "");
@@ -1640,21 +1641,26 @@ function openProduct(id) {
     $("#pdDesc").textContent = "";
     $("#pdDesc").hidden = true;
   }
-  $("#pdQtyLbl").textContent = tr("Quantity", "ብዛት");
-  $("#pdQty").textContent = pdCount;
+  const tkBtn = $("#pdTiktok");
+  if (tkUrl) {
+    tkBtn.href = tkUrl;
+    $("#pdTiktokLbl").textContent = tr("Watch on TikTok", "በቲክቶክ ቪዲዮ ይመልከቱ");
+    tkBtn.hidden = false;
+  } else {
+    tkBtn.href = "#";
+    tkBtn.hidden = true;
+  }
   $("#pdAddCart").textContent = tr("Add to Cart", "ወደ ቅርጫት");
   $("#pdOrderNow").textContent = tr("Order Now", "አሁን እዘዝ");
   $("#pdModal").hidden = false;
   $("#pdClose").onclick = closeProduct;
 }
 function closeProduct() { $("#pdModal").hidden = true; pdItem = null; }
-$("#pdMinus").onclick = () => { if (!pdItem) return; pdCount = Math.max(1, pdCount - 1); $("#pdQty").textContent = pdCount; $("#pdPrice").textContent = fmt(pdItem.price * pdCount); };
-$("#pdPlus").onclick = () => { if (!pdItem) return; pdCount += 1; $("#pdQty").textContent = pdCount; $("#pdPrice").textContent = fmt(pdItem.price * pdCount); };
-$("#pdAddCart").onclick = () => { if (!pdItem) return; setQty(pdItem.id, (Object.hasOwn(cart, pdItem.id) ? cart[pdItem.id] : 0) + pdCount); toast(tr("Added to cart", "ወደ ቅርጫት ተጨምሯል")); closeProduct(); };
+$("#pdAddCart").onclick = () => { if (!pdItem) return; setQty(pdItem.id, (Object.hasOwn(cart, pdItem.id) ? cart[pdItem.id] : 0) + 1); toast(tr("Added to cart", "ወደ ቅርጫት ተጨምሯል")); closeProduct(); };
 $("#pdOrderNow").onclick = () => {
   if (!pdItem) return;
   if (!requireOnlineForOrder()) return;
-  payDirect = [{ id: pdItem.id, name: tr(pdItem.name, pdItem.nameAm || pdItem.name), price: pdItem.price, img: pdItem.img, qty: pdCount }];
+  payDirect = [{ id: pdItem.id, name: tr(pdItem.name, pdItem.nameAm || pdItem.name), price: pdItem.price, img: pdItem.img, qty: 1 }];
   payFrom = curPageId(); closeProduct(); go("payment");
 };
 $("#pdModal").onclick = e => { if (e.target.id === "pdModal") closeProduct(); };
@@ -1696,7 +1702,7 @@ function renderOrders() {
 /* ===== 12. PROFILE PAGE ===== */
 function renderProfile() {
   const pb = $("#pBanner");
-  pb.style.backgroundImage = STORE_CONFIG.profileBannerBg ? `url(${STORE_CONFIG.profileBannerBg})` : "linear-gradient(135deg,#e0efff,#bfdbfe)";
+  pb.style.backgroundImage = isImgSrc(STORE_CONFIG.profileBannerBg) ? `url("${safeImg(STORE_CONFIG.profileBannerBg)}")` : "linear-gradient(135deg,#e0efff,#bfdbfe)";
   $("#pBrandName").textContent = tr(STORE_CONFIG.storeName.en, STORE_CONFIG.storeName.am);
   $("#pSub").textContent = tr(STORE_CONFIG.tagline.en, STORE_CONFIG.tagline.am);
   $("#pAboutTitle").textContent = tr(STORE_CONFIG.aboutTitle.en, STORE_CONFIG.aboutTitle.am);
@@ -1732,14 +1738,24 @@ function getPayItems() {
   payDirect = [{ id: p.id, name: tr(p.name, p.nameAm || p.name), price: p.price, img: p.img, qty: 1 }];
   return payDirect;
 }
+function syncPayConfirmLock() {
+  const btn = $("#payConfirm");
+  if (!btn) return;
+  const hasShot = Boolean(payShot && isImgSrc(payShot));
+  btn.disabled = !hasShot;
+  btn.textContent = hasShot
+    ? tr("Confirm Order", "ትዕዛዝ አረጋግጥ")
+    : tr("Attach Screenshot to Order", "ለማዘዝ ስክሪንሾት ያያይዙ");
+}
 function renderPayUpload() {
   const box = $("#payUp");
-  if (payShot) {
-    box.innerHTML = `<div class="prev"><img src="${payShot}" alt="Screenshot"><div class="prev-row"><span>${esc(payShotName || tr("Screenshot attached", "ስክሪንሾት ተያይዟል"))}</span><button type="button" class="prev-rm" id="payRmShot">${tr("Remove", "አጥፋ")}</button></div></div>`;
+  if (payShot && isImgSrc(payShot)) {
+    box.innerHTML = `<div class="prev"><img src="${safeImg(payShot)}" alt="Screenshot"><div class="prev-row"><span>${esc(payShotName || tr("Screenshot attached", "ስክሪንሾት ተያይዟል"))}</span><button type="button" class="prev-rm" id="payRmShot">${tr("Remove", "አጥፋ")}</button></div></div>`;
   } else {
     const pct = STORE_CONFIG.depositPercent ?? 30;
-    box.innerHTML = `<span class="plus">+</span><b id="payUpLbl">${tr(`Attach ${pct}% Payment Screenshot`, `የ${pct}% ክፍያ ስክሪንሾት ያያይዙ`)}</b>`;
+    box.innerHTML = `<span class="plus">+</span><b id="payUpLbl">${tr(`Attach ${pct}% Payment Screenshot`, `የ${pct}% ክፍያ ስክሪንሾት ያያይዙ`)}</b><small class="req">${tr("* Required before confirming order", "* ትዕዛዝ ለማረጋገጥ የግድ ያስፈልጋል")}</small>`;
   }
+  syncPayConfirmLock();
 }
 function renderPayment() {
   const items = getPayItems(), sum = items.reduce((s, i) => s + i.price * i.qty, 0);
@@ -1822,6 +1838,12 @@ $("#payClose").onclick = () => { payDirect = null; go(""); };
 
 $("#payConfirm").onclick = async () => {
   if (!requireOnlineForOrder()) return;
+  if (!payShot || !isImgSrc(payShot)) {
+    syncPayConfirmLock();
+    toast(tr("Please attach your payment screenshot first!", "እባክዎ መጀመሪያ የክፍያ ስክሪንሾት ያያይዙ!"));
+    $("#payUp").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   const name = $("#payName").value.trim(), phone = $("#payPhone").value.trim(), addr = $("#payAddr").value.trim(), city = $("#payCity").value;
   if (!name) { toast(tr("Please enter your full name", "እባክዎ ሙሉ ስምዎን ያስገቡ")); $("#payName").focus(); return; }
   if (!phone || phone.length < 9) { toast(tr("Please enter a valid phone number", "እባክዎ ትክክለኛ ስልክ ቁጥር ያስገቡ")); $("#payPhone").focus(); return; }
@@ -1851,8 +1873,7 @@ $("#payConfirm").onclick = async () => {
   const tgRes = await sendTelegramOrder(tgMsg, shotToSend);
   if (!isAppOnline() || !tgRes.sent) {
     syncOnlineUI();
-    btn.disabled = false;
-    btn.textContent = tr("Confirm Order", "ትዕዛዝ አረጋግጥ");
+    syncPayConfirmLock();
     if (!tgRes.configured) {
       toast(tr("Order failed! Telegram Bot is not connected.", "ትዕዛዝ አልተላከም (Failed)! ከTelegram Bot ጋር አልተገናኘም።"));
     } else if (!isAppOnline() || tgRes.reason === "offline" || tgRes.reason === "network") {
@@ -1918,13 +1939,30 @@ function openOwnerLoginModal() {
   $("#olPin").focus();
   $("#ownerLoginForm").onsubmit = async e => {
     e.preventDefault();
-    const pin = $("#olPin").value.trim();
     const err = $("#olErr"), btn = $("#olBtn");
     err.textContent = "";
-    if (sha256(pin) !== STORE_CONFIG.adminPinHash) {
-      err.textContent = tr("Incorrect password.", "የተሳሳተ ፓስወርድ።");
+    const now = Date.now();
+    const lockUntil = Number(sessionStorage.getItem("rc_ol_lock") || 0);
+    if (now < lockUntil) {
+      const sec = Math.ceil((lockUntil - now) / 1000);
+      err.textContent = tr(`Too many attempts. Try again in ${sec}s.`, `ብዙ የተሳሳተ ሙከራ። ከ${sec} ሰከንድ በኋላ ይሞክሩ።`);
       return;
     }
+    const pin = $("#olPin").value.trim();
+    if (sha256(pin) !== STORE_CONFIG.adminPinHash) {
+      const fails = Number(sessionStorage.getItem("rc_ol_fails") || 0) + 1;
+      if (fails >= 5) {
+        sessionStorage.setItem("rc_ol_fails", "0");
+        sessionStorage.setItem("rc_ol_lock", String(now + 30000));
+        err.textContent = tr("Too many wrong attempts. Locked for 30s.", "5 ጊዜ ተሳስተዋል። ለ30 ሰከንድ ተቆልፏል።");
+      } else {
+        sessionStorage.setItem("rc_ol_fails", String(fails));
+        err.textContent = tr("Incorrect password.", "የተሳሳተ ፓስወርድ።");
+      }
+      return;
+    }
+    sessionStorage.removeItem("rc_ol_fails");
+    sessionStorage.removeItem("rc_ol_lock");
     if (hasFb) {
       const em = $("#olEmail").value.trim(), pw = $("#olPass").value;
       if (em && pw) {
@@ -1983,7 +2021,7 @@ function openHeroBannerEditor(idx) {
       <div class="fg">
         <label>Background Image (optional)</label>
         <input class="fi" id="hbImgFile" type="file" accept="image/*">
-        <div class="thumb-prev" id="hbPrev">${imgData ? `<img src="${esc(imgData)}"><button type="button" class="adm-chip del" id="hbRmImg">Remove</button>` : ""}</div>
+        <div class="thumb-prev" id="hbPrev">${imgData ? `<img src="${safeImg(imgData)}"><button type="button" class="adm-chip del" id="hbRmImg">Remove</button>` : ""}</div>
       </div>
       <button type="submit" class="fbtn" id="hbSave">Save Banner</button>
     </form>
@@ -1995,7 +2033,7 @@ function openHeroBannerEditor(idx) {
     $("#hbSave").disabled = true; $("#hbSave").textContent = "Processing photo...";
     try {
       imgData = await compressImage(f, 920, 125000);
-      $("#hbPrev").innerHTML = `<img src="${imgData}"><button type="button" class="adm-chip del" id="hbRmImg">Remove</button>`;
+      $("#hbPrev").innerHTML = `<img src="${safeImg(imgData)}"><button type="button" class="adm-chip del" id="hbRmImg">Remove</button>`;
       bindRm();
     } catch (ex) { toast("Photo failed"); }
     finally { $("#hbSave").disabled = false; $("#hbSave").textContent = "Save Banner"; }
@@ -2046,7 +2084,7 @@ function openCategoryEditor(idx) {
       <div class="fg">
         <label>Custom Image (optional — leave blank to use Icon)</label>
         <input class="fi" id="cfImg" type="file" accept="image/*">
-        <div class="thumb-prev" id="cfPrev">${imgData ? `<img src="${esc(imgData)}"><button type="button" class="adm-chip del" id="cfRm">Remove</button>` : ""}</div>
+        <div class="thumb-prev" id="cfPrev">${imgData ? `<img src="${safeImg(imgData)}"><button type="button" class="adm-chip del" id="cfRm">Remove</button>` : ""}</div>
       </div>
       <div class="fg"><label class="fcheck"><input type="checkbox" id="cfHid" ${c.hidden ? "checked" : ""}> Hide category from customers (Out of stock)</label></div>
       <div class="ferr" id="cfErr"></div>
@@ -2060,7 +2098,7 @@ function openCategoryEditor(idx) {
     $("#cfSave").disabled = true; $("#cfSave").textContent = "Processing photo...";
     try {
       imgData = await compressImage(f, 520, 80000);
-      $("#cfPrev").innerHTML = `<img src="${imgData}"><button type="button" class="adm-chip del" id="cfRm">Remove</button>`;
+      $("#cfPrev").innerHTML = `<img src="${safeImg(imgData)}"><button type="button" class="adm-chip del" id="cfRm">Remove</button>`;
       bindRm();
     } catch (ex) { toast("Photo failed"); }
     finally { $("#cfSave").disabled = false; $("#cfSave").textContent = "Save Category"; }
@@ -2084,7 +2122,7 @@ function openCategoryEditor(idx) {
 function openProductEditor(prodId, defaultCat) {
   const idx = prodId ? PRODUCTS.findIndex(x => x.id === prodId) : -1;
   const isEdit = idx > -1;
-  const p = isEdit ? PRODUCTS[idx] : { id: "p_" + Date.now(), name: "", nameAm: "", price: "", desc: "", descAm: "", category: defaultCat || (CATEGORIES[0] ? CATEGORIES[0].id : ""), best: false, hidden: false, img: "" };
+  const p = isEdit ? PRODUCTS[idx] : { id: "p_" + Date.now(), name: "", nameAm: "", price: "", desc: "", descAm: "", tiktokUrl: "", category: defaultCat || (CATEGORIES[0] ? CATEGORIES[0].id : ""), best: false, hidden: false, img: "" };
   let imgData = p.img || "";
   openAdmModal(isEdit ? "✏️ Edit Product" : "+ Add Product", `
     <form id="pfForm" novalidate>
@@ -2098,10 +2136,11 @@ function openProductEditor(prodId, defaultCat) {
       <div class="fg"><label class="fcheck"><input type="checkbox" id="pfHid" ${p.hidden ? "checked" : ""}> Hide product from customers (Out of stock)</label></div>
       <div class="fg"><label>Description EN (optional — leave empty to hide)</label><textarea class="ft" id="pfDesc">${esc(p.desc || "")}</textarea></div>
       <div class="fg"><label>Description AM (optional — leave empty to hide)</label><textarea class="ft" id="pfDescAm">${esc(p.descAm || "")}</textarea></div>
+      <div class="fg"><label>TikTok Video Link (optional — for "Watch on TikTok")</label><input class="fi" id="pfTiktok" type="url" value="${esc(p.tiktokUrl || "")}" placeholder="https://www.tiktok.com/@shop/video/..."></div>
       <div class="fg">
         <label>Product Photo</label>
         <input class="fi" id="pfImg" type="file" accept="image/*">
-        <div class="thumb-prev" id="pfPrev">${imgData ? `<img src="${esc(imgData)}"><button type="button" class="adm-chip del" id="pfRm">Remove</button>` : ""}</div>
+        <div class="thumb-prev" id="pfPrev">${imgData ? `<img src="${safeImg(imgData)}"><button type="button" class="adm-chip del" id="pfRm">Remove</button>` : ""}</div>
       </div>
       <div class="ferr" id="pfErr"></div>
       <button type="submit" class="fbtn" id="pfSave">Save Product</button>
@@ -2114,7 +2153,7 @@ function openProductEditor(prodId, defaultCat) {
     $("#pfSave").disabled = true; $("#pfSave").textContent = "Processing photo...";
     try {
       imgData = await compressImage(f, 800, 115000);
-      $("#pfPrev").innerHTML = `<img src="${imgData}"><button type="button" class="adm-chip del" id="pfRm">Remove</button>`;
+      $("#pfPrev").innerHTML = `<img src="${safeImg(imgData)}"><button type="button" class="adm-chip del" id="pfRm">Remove</button>`;
       bindRm();
     } catch (ex) { toast("Photo failed"); }
     finally { $("#pfSave").disabled = false; $("#pfSave").textContent = "Save Product"; }
@@ -2137,6 +2176,7 @@ function openProductEditor(prodId, defaultCat) {
       hidden: $("#pfHid").checked,
       desc: $("#pfDesc").value.trim(),
       descAm: $("#pfDescAm").value.trim(),
+      tiktokUrl: safeUrl($("#pfTiktok").value.trim()),
       img: finalImg
     };
     if (isEdit) PRODUCTS[idx] = obj; else PRODUCTS.unshift(obj);
@@ -2194,7 +2234,7 @@ function openEditAllModal() {
       <div class="fg">
         <label>Profile Banner Background Image</label>
         <input class="fi" id="eaProfBg" type="file" accept="image/*">
-        <div class="thumb-prev" id="eaProfPrev">${profBg ? `<img src="${esc(profBg)}"><button type="button" class="adm-chip del" id="eaProfRm">Remove</button>` : ""}</div>
+        <div class="thumb-prev" id="eaProfPrev">${profBg ? `<img src="${safeImg(profBg)}"><button type="button" class="adm-chip del" id="eaProfRm">Remove</button>` : ""}</div>
       </div>
 
       <div class="fsec">${tr("💳 Payment, Contact & Cities", "💳 ክፍያ፣ ስልክ እና ከተሞች")}</div>
@@ -2205,6 +2245,16 @@ function openEditAllModal() {
       </div>
       <div class="fg"><label>CBE Account Number</label><input class="fi" id="eaCbe" value="${esc(c.cbeAccount)}"></div>
       <div class="fg"><label>Delivery Cities (comma-separated)</label><input class="fi" id="eaCities" value="${esc((c.cities || []).join(", "))}"></div>
+
+      <div class="fsec">${tr("🤖 Telegram Bot (Order Alerts)", "🤖 ቴሌግራም ቦት (የትዕዛዝ መቀበያ)")}</div>
+      <div class="fg">
+        <label>Telegram Bot Token</label>
+        <div class="fi-wrap">
+          <input class="fi" id="eaBotToken" type="password" value="${esc(c.telegramBotToken || DEV_BACKEND.telegramBotToken || "")}" placeholder="123456789:AAH..." autocomplete="off">
+          <button type="button" class="fi-eye" id="eaToggleTok">${tr("Show", "አሳይ")}</button>
+        </div>
+      </div>
+      <div class="fg"><label>Telegram Chat ID</label><input class="fi" id="eaChatId" value="${esc(c.telegramChatId || DEV_BACKEND.telegramChatId || "")}" placeholder="e.g. 582910421" autocomplete="off"></div>
 
       <div class="fsec">${tr("🔐 Change Owner Password", "🔐 የባለቤት ፓስወርድ ቀይር")}</div>
       <div class="fg"><label>${tr("Current Password", "የአሁኑ ፓስወርድ")}</label><input class="fi" id="eaCurPin" type="password" placeholder="${tr("Enter current password", "የአሁኑን ፓስወርድ ያስገቡ")}" autocomplete="off"></div>
@@ -2219,12 +2269,17 @@ function openEditAllModal() {
   `);
   const bindRm = () => { const r = $("#eaProfRm"); if (r) r.onclick = () => { profBg = ""; $("#eaProfPrev").innerHTML = ""; }; };
   bindRm();
+  $("#eaToggleTok").onclick = () => {
+    const inp = $("#eaBotToken"), show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    $("#eaToggleTok").textContent = show ? tr("Hide", "ደብቅ") : tr("Show", "አሳይ");
+  };
   $("#eaProfBg").onchange = async e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     $("#eaSave").disabled = true; $("#eaSave").textContent = "Processing photo...";
     try {
       profBg = await compressImage(f, 820, 105000);
-      $("#eaProfPrev").innerHTML = `<img src="${profBg}"><button type="button" class="adm-chip del" id="eaProfRm">Remove</button>`;
+      $("#eaProfPrev").innerHTML = `<img src="${safeImg(profBg)}"><button type="button" class="adm-chip del" id="eaProfRm">Remove</button>`;
       bindRm();
     } catch (ex) { toast("Photo failed"); }
     finally { $("#eaSave").disabled = false; $("#eaSave").textContent = tr("Save All Changes", "ሁሉንም አስቀምጥ"); }
@@ -2262,6 +2317,8 @@ function openEditAllModal() {
     STORE_CONFIG.cbeAccount = $("#eaCbe").value.replace(/\s+/g, "");
     STORE_CONFIG.depositPercent = Math.max(0, Math.min(100, Number($("#eaDep").value || 30)));
     STORE_CONFIG.cities = cities.length ? cities : DEFAULT_CONFIG.cities;
+    STORE_CONFIG.telegramBotToken = $("#eaBotToken").value.trim();
+    STORE_CONFIG.telegramChatId = $("#eaChatId").value.trim();
     if (newPin) STORE_CONFIG.adminPinHash = sha256(newPin);
 
     await saveConfig();
@@ -2298,10 +2355,10 @@ function renderOrderStatusBody() {
       <div class="adm-ord-head"><b>#${esc(o.id)} • ${ordTotal(o)}</b>${badge(o.status)}</div>
       <div class="adm-ord-meta">
         <div><b>Items:</b> ${itemsTxt}</div>
-        ${d.name ? `<div><b>Customer:</b> ${esc(d.name)} • <a href="tel:${esc(d.phone)}" style="color:var(--primary);font-weight:700">${esc(d.phone)}</a></div>` : ""}
+        ${d.name ? `<div><b>Customer:</b> ${esc(d.name)} • <a href="tel:${esc(safeTel(d.phone))}" style="color:var(--primary);font-weight:700">${esc(d.phone)}</a></div>` : ""}
         ${d.city ? `<div><b>Location:</b> ${esc(d.city)}${d.address ? " — " + esc(d.address) : ""}</div>` : ""}
         <div><b>Date:</b> ${fdate(o.date)}</div>
-        ${d.shot ? `<img class="od-img" src="${d.shot}" alt="Receipt">` : ""}
+        ${isImgSrc(d.shot) ? `<img class="od-img" src="${safeImg(d.shot)}" alt="Receipt" loading="lazy">` : ""}
       </div>
       <div class="adm-st-btns">
         ${["pending", "processing", "ontheway", "delivered"].map(st => `<button type="button" class="${o.status === st ? "on" : ""}" data-setst="${esc(o.id)}|${st}">${STATUS[st][0]}</button>`).join("")}
@@ -2403,7 +2460,7 @@ function route() {
   else if (o) {
     $("#odt").textContent = `${tr("Order", "ትዕዛዝ")} #${o.id}`;
     const del = o.delivery;
-    const delHtml = del ? `<div class="drow"><span>${tr("City / Location", "ከተማ / አካባቢ")}</span><b>${esc(del.city)}</b></div><div class="drow"><span>${tr("Full Name", "ሙሉ ስም")}</span><b>${esc(del.name)}</b></div><div class="drow"><span>${tr("Phone Number", "ስልክ ቁጥር")}</span><b>${esc(del.phone)}</b></div>` + (del.address ? `<div class="drow"><span>${tr("Address", "አድራሻ")}</span><b>${esc(del.address)}</b></div>` : "") + `<div class="drow"><span>${tr("Upfront Deposit", "ቅድሚያ ክፍያ")}</span><b class="price">${fmt(del.deposit)}</b></div><div class="drow"><span>${tr("Remaining on Delivery", "ሲደርስ የሚከፈል")}</span><b>${fmt(del.remaining)}</b></div>` + (del.shot ? `<div class="drow" style="flex-direction:column"><span>${tr("Payment Screenshot", "የክፍያ ስክሪንሾት")}</span><img class="od-img" src="${del.shot}" alt="Receipt"></div>` : "") : "";
+    const delHtml = del ? `<div class="drow"><span>${tr("City / Location", "ከተማ / አካባቢ")}</span><b>${esc(del.city)}</b></div><div class="drow"><span>${tr("Full Name", "ሙሉ ስም")}</span><b>${esc(del.name)}</b></div><div class="drow"><span>${tr("Phone Number", "ስልክ ቁጥር")}</span><b>${esc(del.phone)}</b></div>` + (del.address ? `<div class="drow"><span>${tr("Address", "አድራሻ")}</span><b>${esc(del.address)}</b></div>` : "") + `<div class="drow"><span>${tr("Upfront Deposit", "ቅድሚያ ክፍያ")}</span><b class="price">${fmt(del.deposit)}</b></div><div class="drow"><span>${tr("Remaining on Delivery", "ሲደርስ የሚከፈል")}</span><b>${fmt(del.remaining)}</b></div>` + (isImgSrc(del.shot) ? `<div class="drow" style="flex-direction:column"><span>${tr("Payment Screenshot", "የክፍያ ስክሪንሾት")}</span><img class="od-img" src="${safeImg(del.shot)}" alt="Receipt" loading="lazy"></div>` : "") : "";
     $("#od").innerHTML = badge(o.status) + `<div class="drow"><span>${tr("Date", "ቀን")}</span><b>${fdate(o.date)}</b></div>` + (o.items || []).map(i => `<div class="drow"><span>${esc(i.name)} × ${i.qty || 1}</span><b>${fmt(i.price * (i.qty || 1))}</b></div>`).join("") + `<div class="drow"><b>${tr("Total", "ድምር")}</b><b class="price">${ordTotal(o)}</b></div>` + delHtml;
   }
   else if (inProf) renderProfile();
