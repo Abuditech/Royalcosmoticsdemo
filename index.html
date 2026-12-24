@@ -463,6 +463,7 @@ body.dark .adm-st-btns button.del{background:#3b2708;color:#fbbf24}
 <!-- OWNER FLOATING TOOLBAR (ONLY VISIBLE AFTER 3-TAP UNLOCK) -->
 <div class="owner-bar" id="ownerBar">
   <button type="button" class="obtn hi" id="btnEditAll">🌐 Edit All</button>
+  <button type="button" class="obtn" id="btnPushCloud">☁️ Sync</button>
   <button type="button" class="obtn" id="btnOrdStatus">📦 Status</button>
   <button type="button" class="obtn lock" id="btnLockOwner">🔒 Lock</button>
 </div>
@@ -693,12 +694,12 @@ body.dark .adm-st-btns button.del{background:#3b2708;color:#fbbf24}
    Developer-Only Backend Config (NEVER exposed in Edit All UI)
    ===================================================================== */
 const DEV_BACKEND = {
-  firebaseDbUrl: "",          // e.g. "https://your-app-default-rtdb.firebaseio.com"
-  firebaseApiKey: "",         // e.g. "AIzaSy..."
+  firebaseDbUrl: "https://royal-cc-8a8e1-default-rtdb.firebaseio.com",
+  firebaseApiKey: "",         // optional (leave blank for PIN-only sync; fill only if using Email/Password Auth Rules)
   cloudinaryCloudName: "",    // optional
   cloudinaryUploadPreset: "", // optional
-  telegramBotToken: "",       // e.g. "123456789:AAH..."
-  telegramChatId: ""          // e.g. "582910421"
+  telegramBotToken: "",       // optional (can also be set in Edit All)
+  telegramChatId: ""          // optional (can also be set in Edit All)
 };
 
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -1157,11 +1158,18 @@ function setFbSess(s) {
   try { if (s) sessionStorage.setItem(FB_SESS_KEY, JSON.stringify(s)); else sessionStorage.removeItem(FB_SESS_KEY); } catch (e) {}
 }
 function fbBaseUrl() {
-  return String(DEV_BACKEND.firebaseDbUrl || "").trim().replace(/\/+$/, "");
+  let u = String(DEV_BACKEND.firebaseDbUrl || "").trim().replace(/\/+$/, "");
+  if (!u || /your-app|PASTE_/i.test(u)) return "";
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  return u;
+}
+function fbApiKey() {
+  const k = String(DEV_BACKEND.firebaseApiKey || "").trim();
+  return /^AIza[0-9A-Za-z_-]{20,}$/.test(k) ? k : "";
 }
 async function fbSignIn(email, password) {
-  const key = String(DEV_BACKEND.firebaseApiKey || "").trim();
-  if (!key) throw new Error("Firebase Web API Key is not configured yet.");
+  const key = fbApiKey();
+  if (!key) throw new Error("Firebase Web API Key is missing in DEV_BACKEND.");
   const res = await fetchTimeout(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(key)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -1179,7 +1187,7 @@ async function fbSignIn(email, password) {
 async function fbGetToken(force) {
   if (!fbSess) return "";
   if (!force && fbSess.idToken && Date.now() < (fbSess.expiresAt || 0)) return fbSess.idToken;
-  const key = String(DEV_BACKEND.firebaseApiKey || "").trim();
+  const key = fbApiKey();
   if (fbSess.refreshToken && key) {
     try {
       const res = await fetchTimeout(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(key)}`, {
@@ -1219,14 +1227,20 @@ async function fbFetch(path, opts = {}, attempt = 0) {
   } else {
     if (tok) url += (url.includes("?") ? "&" : "?") + "auth=" + encodeURIComponent(tok);
   }
-  const res = await fetchTimeout(url, { cache: "no-store", headers: { "Content-Type": "application/json" }, ...opts }, method === "GET" ? 9000 : 14000);
+  const fetchOpts = { cache: "no-store", ...opts };
+  if (method !== "GET" && method !== "DELETE") {
+    fetchOpts.headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+  }
+  const res = await fetchTimeout(url, fetchOpts, method === "GET" ? 10000 : 16000);
   if (!res.ok) {
     const txt = await res.text().catch(() => "");
     if ((res.status === 401 || res.status === 403) && attempt === 0 && fbSess && fbSess.refreshToken) {
       const nt = await fbGetToken(true);
       if (nt && nt !== tok) return fbFetch(path, opts, 1);
     }
-    const err = new Error(`Firebase ${res.status}${txt ? ": " + txt.slice(0, 120) : ""}`);
+    let reason = `HTTP ${res.status}`;
+    try { const j = JSON.parse(txt); if (j && j.error) reason = String(j.error); } catch (e) { if (txt) reason = txt.slice(0, 90); }
+    const err = new Error(reason);
     err.status = res.status;
     throw err;
   }
@@ -1234,19 +1248,23 @@ async function fbFetch(path, opts = {}, attempt = 0) {
   return raw && raw.trim() ? JSON.parse(raw) : null;
 }
 
-/* Unified Save Helpers (Instant Local Cache + Cloud Push + Lightweight /meta Stamp) */
+/* Unified Save Helpers (Instant Local Cache + Cloud Push + Reliable /meta Stamp) */
 async function persistSlice(lsKey, fbPath, metaKey, payload) {
   const ts = Number(payload.updatedAt || Date.now());
   lastOwnerWriteAt = Date.now();
   writeLS(lsKey, payload, true);
   if (!fbBaseUrl()) return { ok: true, localOnly: true };
   try {
-    await fbFetch(fbPath, { method: "PUT", body: JSON.stringify(payload) });
-    if (metaKey) fbFetch(`/meta/${metaKey}.json`, { method: "PUT", body: JSON.stringify(ts) }).catch(() => {});
+    const reqs = [fbFetch(fbPath, { method: "PUT", body: JSON.stringify(payload) })];
+    if (metaKey) reqs.push(fbFetch(`/meta/${metaKey}.json`, { method: "PUT", body: JSON.stringify(ts) }));
+    await Promise.all(reqs);
+    const b = $("#btnPushCloud"); if (b) b.textContent = "🟢 Sync";
     return { ok: true, localOnly: false };
   } catch (e) {
-    toast(tr("Saved on device — cloud sync failed (check login/rules)", "ስልክ ላይ ተቀምጧል — Firebase ማመሳሰል አልተሳካም"));
-    return { ok: false };
+    const b = $("#btnPushCloud"); if (b) b.textContent = "🔴 Sync";
+    const msg = (e && e.message) ? e.message : "Network error";
+    toast(tr(`Firebase sync failed: ${msg}`, `Firebase አልተቀመጠም፡ ${msg}`));
+    return { ok: false, error: msg };
   }
 }
 const saveConfig = () => { STORE_CONFIG.updatedAt = Date.now(); return persistSlice(LS.config, "/config.json", "config", STORE_CONFIG); };
@@ -1254,6 +1272,43 @@ const saveBanners = () => { HERO_BANNERS_WRAP = { items: HERO_BANNERS, _empty: H
 const saveCategories = () => { CATEGORIES_WRAP = { items: CATEGORIES, _empty: CATEGORIES.length === 0, updatedAt: Date.now() }; return persistSlice(LS.categories, "/categories.json", "categories", CATEGORIES_WRAP); };
 const saveProducts = () => { PRODUCTS_WRAP = { items: PRODUCTS, _empty: PRODUCTS.length === 0, updatedAt: Date.now() }; return persistSlice(LS.products, "/products.json", "products", PRODUCTS_WRAP); };
 const saveProfileItems = () => { PROFILE_WRAP = { items: PROFILE_ITEMS, _empty: PROFILE_ITEMS.length === 0, updatedAt: Date.now() }; return persistSlice(LS.profileItems, "/profileItems.json", "profileItems", PROFILE_WRAP); };
+
+async function pushAllToCloud() {
+  if (!fbBaseUrl()) { toast("Firebase URL is not configured in DEV_BACKEND."); return; }
+  if (!isAppOnline()) { toast(tr("No internet connection!", "ኢንተርኔት የለም!")); return; }
+  const btn = $("#btnPushCloud");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Syncing..."; }
+  try {
+    const now = Date.now();
+    STORE_CONFIG.updatedAt = now;
+    HERO_BANNERS_WRAP = { items: HERO_BANNERS, _empty: HERO_BANNERS.length === 0, updatedAt: now };
+    CATEGORIES_WRAP = { items: CATEGORIES, _empty: CATEGORIES.length === 0, updatedAt: now };
+    PRODUCTS_WRAP = { items: PRODUCTS, _empty: PRODUCTS.length === 0, updatedAt: now };
+    PROFILE_WRAP = { items: PROFILE_ITEMS, _empty: PROFILE_ITEMS.length === 0, updatedAt: now };
+    writeLS(LS.config, STORE_CONFIG, true);
+    writeLS(LS.banners, HERO_BANNERS_WRAP, true);
+    writeLS(LS.categories, CATEGORIES_WRAP, true);
+    writeLS(LS.products, PRODUCTS_WRAP, true);
+    writeLS(LS.profileItems, PROFILE_WRAP, true);
+    lastOwnerWriteAt = now;
+    await Promise.all([
+      fbFetch("/config.json", { method: "PUT", body: JSON.stringify(STORE_CONFIG) }),
+      fbFetch("/banners.json", { method: "PUT", body: JSON.stringify(HERO_BANNERS_WRAP) }),
+      fbFetch("/categories.json", { method: "PUT", body: JSON.stringify(CATEGORIES_WRAP) }),
+      fbFetch("/products.json", { method: "PUT", body: JSON.stringify(PRODUCTS_WRAP) }),
+      fbFetch("/profileItems.json", { method: "PUT", body: JSON.stringify(PROFILE_WRAP) }),
+      fbFetch("/meta.json", { method: "PUT", body: JSON.stringify({ config: now, banners: now, categories: now, products: now, profileItems: now }) })
+    ]);
+    if (btn) btn.textContent = "🟢 Sync";
+    toast(tr("✓ All store data synced to Firebase!", "✓ ሁሉም መረጃ ወደ Firebase ተልኳል!"));
+  } catch (e) {
+    if (btn) btn.textContent = "🔴 Sync";
+    const msg = (e && e.message) ? e.message : "Network error";
+    toast(tr(`Sync failed: ${msg}`, `Firebase አልተገናኘም፡ ${msg}`));
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
 
 function saveOrdersLocal() { writeLS(LS.orders, ORDERS); }
 async function pushOrderToCloud(ord) {
@@ -1266,21 +1321,46 @@ async function deleteOrderCloud(id) {
   try { await fbFetch("/orders/" + encodeURIComponent(id) + ".json", { method: "DELETE" }); } catch (e) {}
 }
 
-/* Ultra-Fast Smart Delta Sync (/meta.json first -> ZERO heavy downloads when unchanged!) */
+async function checkCloudHealth(showToast) {
+  const btn = $("#btnPushCloud");
+  if (!fbBaseUrl() || !isAppOnline()) {
+    if (btn) btn.textContent = "🔴 Sync";
+    return false;
+  }
+  try {
+    await fbFetch("/meta.json");
+    if (btn) btn.textContent = "🟢 Sync";
+    if (showToast) toast(tr("✓ Firebase connected!", "✓ Firebase ተገናኝቷል!"));
+    return true;
+  } catch (e) {
+    if (btn) btn.textContent = "🔴 Sync";
+    if (showToast) toast(tr("Firebase blocked: " + (e.message || "Check Rules"), "Firebase ተዘግቷል፡ " + (e.message || "Rules ይፈትሹ")));
+    return false;
+  }
+}
+
+function normCloudList(node) {
+  if (!node || typeof node !== "object") return null;
+  if (node._empty) return [];
+  const raw = Array.isArray(node.items) ? node.items : (node.items && typeof node.items === "object" ? Object.values(node.items) : null);
+  return raw ? raw.filter(x => x && typeof x === "object") : null;
+}
+
+/* Ultra-Fast Smart Delta Sync (Always fetches full store on first load / fresh device!) */
 let syncBusy = false, firstSyncDone = false;
 async function syncFromCloud(forceFull) {
-  if (syncBusy || !fbBaseUrl() || !isAppOnline() || (Date.now() - lastOwnerWriteAt < 10000)) return;
+  if (syncBusy || !fbBaseUrl() || !isAppOnline() || (!forceFull && Date.now() - lastOwnerWriteAt < 10000)) return;
   syncBusy = true;
   let changed = false;
   try {
     const meta = await fbFetch("/meta.json").catch(() => null);
     const hasMeta = Boolean(meta && typeof meta === "object");
 
-    const needCfg = forceFull || (hasMeta ? Number(meta.config || 0) > Number(STORE_CONFIG.updatedAt || 0) : (!firstSyncDone || STORE_CONFIG.updatedAt === 0));
-    const needBan = forceFull || (hasMeta ? Number(meta.banners || 0) > Number(HERO_BANNERS_WRAP.updatedAt || 0) : (!firstSyncDone || HERO_BANNERS_WRAP.updatedAt === 0));
-    const needCat = forceFull || (hasMeta ? Number(meta.categories || 0) > Number(CATEGORIES_WRAP.updatedAt || 0) : (!firstSyncDone || CATEGORIES_WRAP.updatedAt === 0));
-    const needProd = forceFull || (hasMeta ? Number(meta.products || 0) > Number(PRODUCTS_WRAP.updatedAt || 0) : (!firstSyncDone || PRODUCTS_WRAP.updatedAt === 0));
-    const needProf = forceFull || (hasMeta ? Number(meta.profileItems || 0) > Number(PROFILE_WRAP.updatedAt || 0) : (!firstSyncDone || PROFILE_WRAP.updatedAt === 0));
+    const needCfg = forceFull || !firstSyncDone || STORE_CONFIG.updatedAt === 0 || (hasMeta && Number(meta.config || 0) > Number(STORE_CONFIG.updatedAt || 0));
+    const needBan = forceFull || !firstSyncDone || HERO_BANNERS_WRAP.updatedAt === 0 || (hasMeta && Number(meta.banners || 0) > Number(HERO_BANNERS_WRAP.updatedAt || 0));
+    const needCat = forceFull || !firstSyncDone || CATEGORIES_WRAP.updatedAt === 0 || (hasMeta && Number(meta.categories || 0) > Number(CATEGORIES_WRAP.updatedAt || 0));
+    const needProd = forceFull || !firstSyncDone || PRODUCTS_WRAP.updatedAt === 0 || (hasMeta && Number(meta.products || 0) > Number(PRODUCTS_WRAP.updatedAt || 0));
+    const needProf = forceFull || !firstSyncDone || PROFILE_WRAP.updatedAt === 0 || (hasMeta && Number(meta.profileItems || 0) > Number(PROFILE_WRAP.updatedAt || 0));
     firstSyncDone = true;
 
     const tasks = [
@@ -1309,22 +1389,22 @@ async function syncFromCloud(forceFull) {
     }
 
     if (cBan && typeof cBan === "object" && (Number(cBan.updatedAt || 0) > Number(HERO_BANNERS_WRAP.updatedAt || 0) || HERO_BANNERS_WRAP.updatedAt === 0)) {
-      const list = cBan._empty ? [] : (Array.isArray(cBan.items) ? cBan.items : (cBan.items ? Object.values(cBan.items) : null));
+      const list = normCloudList(cBan);
       if (list !== null) { HERO_BANNERS = list; HERO_BANNERS_WRAP = { items: HERO_BANNERS, _empty: list.length === 0, updatedAt: cBan.updatedAt || Date.now() }; writeLS(LS.banners, HERO_BANNERS_WRAP, true); changed = true; }
     }
 
     if (cCat && typeof cCat === "object" && (Number(cCat.updatedAt || 0) > Number(CATEGORIES_WRAP.updatedAt || 0) || CATEGORIES_WRAP.updatedAt === 0)) {
-      const list = cCat._empty ? [] : (Array.isArray(cCat.items) ? cCat.items : (cCat.items ? Object.values(cCat.items) : null));
+      const list = normCloudList(cCat);
       if (list !== null) { CATEGORIES = list; CATEGORIES_WRAP = { items: CATEGORIES, _empty: list.length === 0, updatedAt: cCat.updatedAt || Date.now() }; writeLS(LS.categories, CATEGORIES_WRAP, true); changed = true; }
     }
 
     if (cProd && typeof cProd === "object" && (Number(cProd.updatedAt || 0) > Number(PRODUCTS_WRAP.updatedAt || 0) || PRODUCTS_WRAP.updatedAt === 0)) {
-      const list = cProd._empty ? [] : (Array.isArray(cProd.items) ? cProd.items : (cProd.items ? Object.values(cProd.items) : null));
+      const list = normCloudList(cProd);
       if (list !== null) { PRODUCTS = list; PRODUCTS_WRAP = { items: PRODUCTS, _empty: list.length === 0, updatedAt: cProd.updatedAt || Date.now() }; writeLS(LS.products, PRODUCTS_WRAP, true); changed = true; }
     }
 
     if (cProf && typeof cProf === "object" && (Number(cProf.updatedAt || 0) > Number(PROFILE_WRAP.updatedAt || 0) || PROFILE_WRAP.updatedAt === 0)) {
-      const list = cProf._empty ? [] : (Array.isArray(cProf.items) ? cProf.items : (cProf.items ? Object.values(cProf.items) : null));
+      const list = normCloudList(cProf);
       if (list !== null) { PROFILE_ITEMS = list; PROFILE_WRAP = { items: PROFILE_ITEMS, _empty: list.length === 0, updatedAt: cProf.updatedAt || Date.now() }; writeLS(LS.profileItems, PROFILE_WRAP, true); changed = true; }
     }
 
@@ -1927,7 +2007,7 @@ $("#admClose").onclick = closeAdmModal;
 $("#admModal").onclick = e => { if (e.target.id === "admModal") closeAdmModal(); };
 
 function openOwnerLoginModal() {
-  const hasFb = Boolean(fbBaseUrl() && String(DEV_BACKEND.firebaseApiKey || "").trim());
+  const hasFb = Boolean(fbBaseUrl() && fbApiKey());
   const savedEmail = readLS(LS.fbEmail, "");
   openAdmModal(tr("🔐 Owner Access", "🔐 የባለቤት መግቢያ"), `
     <form id="ownerLoginForm" novalidate>
@@ -1970,24 +2050,27 @@ function openOwnerLoginModal() {
     sessionStorage.removeItem("rc_ol_lock");
     if (hasFb) {
       const em = $("#olEmail").value.trim(), pw = $("#olPass").value;
-      if (em && pw) {
-        btn.disabled = true; btn.textContent = tr("Signing in...", "በመግባት ላይ...");
-        try {
-          await fbSignIn(em, pw);
-          writeLS(LS.fbEmail, em);
-        } catch (ex) {
-          err.textContent = ex.message || tr("Sign-in failed.", "መግባት አልተቻለም።");
-          btn.disabled = false; btn.textContent = tr("Unlock Owner Access", "መቆጣጠሪያ ክፈት");
-          return;
-        }
+      if (!em || !pw) {
+        err.textContent = tr("Enter Firebase Admin Email & Password to sync with database.", "ከFirebase ጋር ለማገናኘት Admin Email እና Password ያስገቡ።");
+        return;
+      }
+      btn.disabled = true; btn.textContent = tr("Signing in...", "በመግባት ላይ...");
+      try {
+        await fbSignIn(em, pw);
+        writeLS(LS.fbEmail, em);
+      } catch (ex) {
+        err.textContent = ex.message || tr("Sign-in failed.", "መግባት አልተቻለም።");
+        btn.disabled = false; btn.textContent = tr("Unlock Owner Access", "መቆጣጠሪያ ክፈት");
+        return;
       }
     }
     ownerUnlocked = true;
     document.body.classList.add("owner-on");
     closeAdmModal();
     renderAll();
-    syncFromCloud();
-    toast(tr("✓ Owner Access Unlocked!", "✓ የባለቤት መቆጣጠሪያ ተከፍቷል!"));
+    await syncFromCloud(true);
+    const okCloud = await checkCloudHealth(false);
+    toast(okCloud ? tr("✓ Owner unlocked & Firebase connected!", "✓ የባለቤት መቆጣጠሪያ ተከፍቷል — Firebase ተገናኝቷል!") : tr("Owner unlocked — Firebase Rules not active yet!", "ተከፍቷል — ግን Firebase Rules ገና አልተገናኘም!"));
   };
 }
 
@@ -2058,10 +2141,10 @@ function openHeroBannerEditor(idx) {
       bgImage: finalImg
     };
     if (isEdit) HERO_BANNERS[idx] = item; else HERO_BANNERS.push(item);
-    await saveBanners();
+    const res = await saveBanners();
     renderHeroBanners();
     closeAdmModal();
-    toast("✓ Banner saved!");
+    if (res.ok) toast(tr("✓ Banner saved to Firebase!", "✓ ባነሩ Firebase ላይ ተቀምጧል!"));
   };
 }
 
@@ -2117,10 +2200,10 @@ function openCategoryEditor(idx) {
     const slug = isEdit ? c.id : ((en || am).toLowerCase().replace(/[^a-z0-9]+/g, "-") || "cat") + "_" + String(Date.now()).slice(-4);
     const obj = { id: slug, en: en || am, am: am || en, icon: $("#cfIcon").value, gradient: $("#cfGrad").value, img: finalImg, hidden: $("#cfHid").checked };
     if (isEdit) CATEGORIES[idx] = obj; else CATEGORIES.push(obj);
-    await saveCategories();
+    const res = await saveCategories();
     renderAll();
     closeAdmModal();
-    toast("✓ Category saved!");
+    if (res.ok) toast(tr("✓ Category saved to Firebase!", "✓ ምድቡ Firebase ላይ ተቀምጧል!"));
   };
 }
 
@@ -2185,10 +2268,10 @@ function openProductEditor(prodId, defaultCat) {
       img: finalImg
     };
     if (isEdit) PRODUCTS[idx] = obj; else PRODUCTS.unshift(obj);
-    await saveProducts();
+    const res = await saveProducts();
     renderAll();
     closeAdmModal();
-    toast("✓ Product saved!");
+    if (res.ok) toast(tr("✓ Product saved to Firebase!", "✓ ምርቱ Firebase ላይ ተቀምጧል!"));
   };
 }
 
@@ -2212,10 +2295,10 @@ function openProfileItemEditor(idx) {
   $("#piForm").onsubmit = async e => {
     e.preventDefault();
     PROFILE_ITEMS[idx] = { ...x, en: $("#piEn").value.trim() || x.en, am: $("#piAm").value.trim() || x.am, subEn: $("#piSEn").value.trim(), subAm: $("#piSAm").value.trim(), bodyEn: $("#piBEn").value.trim(), bodyAm: $("#piBAm").value.trim() };
-    await saveProfileItems();
+    const res = await saveProfileItems();
     renderProfile();
     closeAdmModal();
-    toast("✓ Profile info saved!");
+    if (res.ok) toast(tr("✓ Profile info saved to Firebase!", "✓ መረጃው Firebase ላይ ተቀምጧል!"));
   };
 }
 
@@ -2326,10 +2409,10 @@ function openEditAllModal() {
     STORE_CONFIG.telegramChatId = $("#eaChatId").value.trim();
     if (newPin) STORE_CONFIG.adminPinHash = sha256(newPin);
 
-    await saveConfig();
+    const res = await saveConfig();
     renderAll();
     closeAdmModal();
-    toast(newPin ? tr("✓ Settings & password updated!", "✓ ቅንብሮች እና ፓስወርድ ተቀይረዋል!") : tr("✓ All settings saved permanently!", "✓ ሁሉም ለውጦች በቋሚነት ተቀምጠዋል!"));
+    if (res.ok) toast(newPin ? tr("✓ Settings & password saved to Firebase!", "✓ ቅንብሮች እና ፓስወርድ Firebase ላይ ተቀምጠዋል!") : tr("✓ All settings saved to Firebase!", "✓ ሁሉም ቅንብሮች Firebase ላይ ተቀምጠዋል!"));
   };
 }
 
@@ -2528,6 +2611,7 @@ $("#lang").onclick = $("#dLang").onclick = toggleLang;
 
 /* Owner Toolbar Buttons */
 $("#btnEditAll").onclick = openEditAllModal;
+$("#btnPushCloud").onclick = pushAllToCloud;
 $("#btnOrdStatus").onclick = openOrderStatusModal;
 $("#btnLockOwner").onclick = lockOwner;
 $("#btnAddBanner").onclick = () => openHeroBannerEditor(null);
@@ -2550,7 +2634,7 @@ document.addEventListener("click", async e => {
   if (hd) {
     e.stopPropagation();
     if (!confirm("Delete this banner?")) return;
-    HERO_BANNERS.splice(+hd.dataset.hdel, 1); await saveBanners(); renderHeroBanners(); toast("Banner deleted");
+    HERO_BANNERS.splice(+hd.dataset.hdel, 1); const res = await saveBanners(); renderHeroBanners(); if (res.ok) toast(tr("Banner deleted", "ባነሩ ጠፍቷል"));
     return;
   }
   const ha = e.target.closest("[data-hact]");
@@ -2578,9 +2662,9 @@ document.addEventListener("click", async e => {
     const idx = +ch.dataset.chide;
     if (CATEGORIES[idx]) {
       CATEGORIES[idx].hidden = !CATEGORIES[idx].hidden;
-      await saveCategories();
+      const res = await saveCategories();
       renderAll();
-      toast(CATEGORIES[idx].hidden ? tr("Category hidden from customers", "ምድቡ ከደንበኞች ተደብቋል") : tr("Category is visible again", "ምድቡ እንደገና እንዲታይ ተደርጓል"));
+      if (res.ok) toast(CATEGORIES[idx].hidden ? tr("Category hidden from customers", "ምድቡ ከደንበኞች ተደብቋል") : tr("Category is visible again", "ምድቡ እንደገና እንዲታይ ተደርጓል"));
     }
     return;
   }
@@ -2590,7 +2674,7 @@ document.addEventListener("click", async e => {
     if (!confirm("Delete this category?")) return;
     const rem = CATEGORIES.splice(+cd.dataset.cdel, 1)[0];
     if (rem && cat === rem.id) cat = "";
-    await saveCategories(); renderAll(); toast("Category deleted");
+    const res = await saveCategories(); renderAll(); if (res.ok) toast(tr("Category deleted", "ምድቡ ጠፍቷል"));
     return;
   }
 
@@ -2609,9 +2693,9 @@ document.addEventListener("click", async e => {
     const item = PRODUCTS.find(x => x.id === ph.dataset.phide);
     if (item) {
       item.hidden = !item.hidden;
-      await saveProducts();
+      const res = await saveProducts();
       renderAll();
-      toast(item.hidden ? tr("Product hidden (Out of stock)", "ምርቱ ተደብቋል (አልቋል)") : tr("Product is visible again", "ምርቱ እንደገና እንዲታይ ተደርጓል"));
+      if (res.ok) toast(item.hidden ? tr("Product hidden (Out of stock)", "ምርቱ ተደብቋል (አልቋል)") : tr("Product is visible again", "ምርቱ እንደገና እንዲታይ ተደርጓል"));
     }
     return;
   }
@@ -2620,7 +2704,7 @@ document.addEventListener("click", async e => {
     e.stopPropagation();
     if (!confirm("Delete this product?")) return;
     PRODUCTS = PRODUCTS.filter(x => x.id !== pd.dataset.pdel);
-    await saveProducts(); renderAll(); toast("Product deleted");
+    const res = await saveProducts(); renderAll(); if (res.ok) toast(tr("Product deleted", "ምርቱ ጠፍቷል"));
     return;
   }
 
@@ -2670,7 +2754,7 @@ onhashchange = onpopstate = route;
 /* Boot: 0ms Synchronous Paint -> IDB Overflow Hydrate -> Smart /meta.json Delta Sync */
 renderAll();
 startSlide();
-hydrateFromIDB().then(() => syncFromCloud());
+hydrateFromIDB().then(() => syncFromCloud(true));
 setInterval(() => { if (!document.hidden && !ownerUnlocked) syncFromCloud(); }, 25000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !ownerUnlocked) syncFromCloud(); });
 </script>
