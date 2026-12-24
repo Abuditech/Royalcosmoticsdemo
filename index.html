@@ -211,9 +211,10 @@ nav #catBtn.on svg,nav #cartBtn.on svg,nav #ordBtn.on svg,nav #profBtn.on svg{fi
 nav button.on:after{content:"";position:absolute;bottom:0;width:calc(68*var(--u));height:calc(5*var(--u));border-radius:99px;background:var(--primary)}
 #cartBtn[data-n]:before{content:attr(data-n);position:absolute;top:calc(4*var(--u));left:56%;min-width:calc(26*var(--u));height:calc(26*var(--u));padding:0 calc(6*var(--u));border-radius:99px;background:var(--primary);color:#fff;font-size:calc(15.5*var(--u));font-weight:700;display:grid;place-items:center}
 
-#toast{position:fixed;left:50%;bottom:calc(120*var(--u));transform:translateX(-50%);background:#0a0c10;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;max-width:90vw;text-align:center;z-index:350;transition:opacity .2s}
+#toast{position:fixed;left:50%;bottom:calc(120*var(--u));transform:translate(-50%,10px) scale(.96);background:#0a0c10;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;max-width:90vw;text-align:center;z-index:350;transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
 body.dark #toast{background:#1e293b}
-#toast.show{opacity:1}
+#toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#toast.ok,body.dark #toast.ok{background:linear-gradient(135deg,#059669 0%,#10b981 100%);color:#ffffff;padding:14px 24px;font-size:15px;font-weight:700;letter-spacing:.01em;box-shadow:0 12px 30px rgba(16,185,129,.42)}
 
 /* ===== SIDE DRAWER (BORDERLESS) ===== */
 .drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .26s ease}
@@ -993,12 +994,12 @@ const safeTel = p => String(p || "").replace(/[^0-9+\-\s()]/g, "").trim();
 const pic = (s, a, eager) => isImgSrc(s) ? `<img src="${safeImg(s)}" alt="${esc(a)}" decoding="async"${eager ? "" : ' loading="lazy"'}>` : (esc(s) || "✨");
 const heartSvg = '<svg viewBox="0 0 24 24"><path d="M12 21S3 15 3 8.5C3 3 10 2 12 7c2-5 9-4 9 1.5C21 15 12 21 12 21z"/></svg>';
 
-function toast(m) {
+function toast(m, type = "", ms = 2600) {
   const t = $("#toast");
   t.textContent = m;
-  t.className = "show";
+  t.className = type ? `show ${type}` : "show";
   clearTimeout(t.x);
-  t.x = setTimeout(() => t.className = "", 2600);
+  t.x = setTimeout(() => t.className = "", ms);
 }
 
 /* Offline Detection for Order Actions */
@@ -1980,7 +1981,7 @@ $("#payConfirm").onclick = async () => {
   $("#payName").value = ""; $("#payPhone").value = ""; $("#payAddr").value = ""; $("#payFile").value = ""; payShot = ""; payShotName = "";
   btn.disabled = false;
   go("orders");
-  toast(tr("Order sent to Telegram Bot! Track it in My Orders.", "ትዕዛዝዎ በቴሌግራም ቦት ተልኳል! ትዕዛዞቼ ውስጥ ይከታተሉ።"));
+  toast(tr("✓ Order sent successfully", "✓ ትዕዛዝዎ በተሳካ ሁኔታ ተልኳል"), "ok", 3200);
 };
 
 /* ===== 14. HIDDEN 3-TAP OWNER UNLOCK ON PROFILE BANNER ===== */
